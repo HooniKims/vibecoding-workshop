@@ -19,6 +19,8 @@ docker compose ps
 
 ## 다음 수업을 준비할 때
 
+> Container Manager의 ‘빌드’는 같은 이름의 이미지가 이미 있으면 새로 만들지 않고 컨테이너만 다시 만든다. 그래서 `scripts/build-nas-bundle.sh`가 묶음 안 `compose.yaml`의 이미지 이름에 커밋 번호를 붙인다(예: `vibecoding-workshop:f836a19`). 묶음을 풀어 덮어쓴 뒤 프로젝트를 **중지 → 작업 → 빌드** 순서로 누르고, 빌드 터미널에 `Successfully tagged vibecoding-workshop:<커밋 번호>`가 나오는지 확인한다. 실행 중에는 ‘빌드’가 비활성이다.
+
 슬라이드나 코드를 바꾸면 같은 프로젝트 폴더에 파일을 갱신하고 `docker compose up -d --build`를 실행합니다. 참가자·세션·버전 기록은 `workshop-data` 볼륨의 SQLite에 보관됩니다. 업데이트 때는 같은 Compose 프로젝트 이름과 볼륨을 사용합니다. 데이터를 백업할 때는 서비스를 잠시 중지한 상태에서 이 볼륨 전체를 복사합니다.
 
 ## 강의마다 할 일

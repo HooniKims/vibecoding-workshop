@@ -9,6 +9,10 @@ rm -rf "$OUT" _deploy/vibecoding.zip
 mkdir -p "$OUT"
 cp -R Dockerfile .dockerignore compose.yaml package.json server.mjs server public "$OUT"/
 rm -rf "$OUT/public/art/_temp" "$OUT/public/stage-kit-demo.html"
+# Container Manager의 '빌드'는 같은 이름의 이미지가 있으면 새로 만들지 않는다. 배포마다 커밋 번호를 꼬리표로 붙인다.
+TAG=$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- public server || echo "-dirty")
+sed -i '' "s/^    image: vibecoding-workshop$/    image: vibecoding-workshop:$TAG/" "$OUT/compose.yaml"
+echo "이미지 꼬리표: vibecoding-workshop:$TAG"
 # 운영용 .env: 로컬 .env의 키·비밀번호를 그대로 쓰고 운영 값만 덮어쓴다(값은 출력하지 않는다).
 python3 - "$OUT/.env" <<'PY'
 import os, sys
