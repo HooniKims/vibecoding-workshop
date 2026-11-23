@@ -935,3 +935,45 @@ describe('연습 모드와 재시작', () => {
     }
   });
 });
+
+describe('모델 응답 보정', () => {
+  test('사소한 누락은 고치고, 잘린 응답은 거른다', async () => {
+    const { extractHtml, stripEmoji, violations } = await import('../server/html-rules.mjs');
+    const body = '<style>a{}</style><script>1</script>';
+    for (const raw of [
+      `<!doctype html><html><body>${body}</body>`,
+      `<html><body>${body}</body></html>`,
+      `설명입니다.\n\`\`\`html\n<!doctype html><html><body>${body}</body></html>\n\`\`\`\n끝`,
+    ]) {
+      const html = extractHtml(raw);
+      assert.match(html, /^<!doctype html>/i);
+      assert.match(html, /<\/html>$/i);
+      assert.deepEqual(violations(html), []);
+    }
+    assert.equal(extractHtml('<!doctype html><html><body><script>let a = 1;'), null);
+    assert.equal(stripEmoji('<b>🎉 축하 👍🏻 ✅</b>').includes('🎉'), false);
+    assert.deepEqual(violations(stripEmoji(`<!doctype html><html><body>${body}<p>👍🏻 좋아요</p></body></html>`)), []);
+  });
+});
+
+describe('검사식 오탐', () => {
+  test('대문자 상수와의 비교는 JSX로 보지 않고, 진짜 JSX는 잡는다', async () => {
+    const { violations } = await import('../server/html-rules.mjs');
+    const page = (js) => `<!doctype html><html><body><style>a{}</style><script>${js}</script></body></html>`;
+    assert.deepEqual(violations(page('const NAMES=[1,2]; for (let i = 0; i < NAMES.length; i++) {} if (1<COLS.length) {}')), []);
+    assert.ok(violations(page('ReactDOM.render(<App />, root)')).includes('프레임워크·JSX·TypeScript'));
+    assert.ok(violations(page('const el = <Button onClick={go}>시작</Button>;')).includes('프레임워크·JSX·TypeScript'));
+  });
+});
+
+describe('브라우저 저장소 보정', () => {
+  test('localStorage를 메모리 저장소로 바꿔 검사를 통과하고 그대로 동작한다', async () => {
+    const { neutralizeStorage, violations } = await import('../server/html-rules.mjs');
+    const html = neutralizeStorage('<!doctype html><html><body><style>a{}</style><script>window.localStorage.setItem("n","3"); sessionStorage.getItem("x"); document.title = localStorage.getItem("n");</script></body></html>');
+    assert.deepEqual(violations(html), []);
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join(';');
+    const doc = { title: '' };
+    new Function('document', scripts)(doc);
+    assert.equal(doc.title, '3');
+  });
+});

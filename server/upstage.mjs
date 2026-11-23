@@ -1,6 +1,6 @@
 // Solar Pro 4로 교사의 부탁을 단일 HTML 앱으로 만든다.
 // 생성 결과는 html-rules 검사를 통과해야 저장되고, 어긋나면 위반 내용을 알려 주며 한 번 더 만든다.
-import { ABSOLUTE, HTML_MAX_BYTES, NEEDS_NOTICE, PRACTICE_NOTICE, extractHtml, htmlBytes, violations } from './html-rules.mjs';
+import { ABSOLUTE, HTML_MAX_BYTES, NEEDS_NOTICE, PRACTICE_NOTICE, extractHtml, htmlBytes, neutralizeStorage, stripEmoji, violations } from './html-rules.mjs';
 import { HttpError } from './http.mjs';
 import { mockApp } from './mock-apps.mjs';
 import { redact } from './safety.mjs';
@@ -42,7 +42,8 @@ export function checkModelHtml(raw, { prompt = '', finishReason = null } = {}) {
     throw new ValidationError('만든 앱이 너무 깁니다.', ['200KB 이하로 더 짧게 작성 필요']);
   }
   const issues = finishReason === 'length' ? ['출력 길이 제한 도달: 더 짧게 250줄 이내로 작성 필요'] : [];
-  const html = extractHtml(raw);
+  const extracted = extractHtml(raw);
+  const html = extracted && neutralizeStorage(stripEmoji(extracted));
   if (!html) issues.push('완결된 단일 HTML 필요');
   else {
     issues.push(...violations(html));

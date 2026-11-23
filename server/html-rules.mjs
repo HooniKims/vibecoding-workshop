@@ -32,19 +32,46 @@ export function violations(html) {
       add(!/^(?:data:|#|about:blank$|$)/i.test(v), '외부 파일·리소스');
     }
   }
-  add(/<\s*(?:React|[A-Z][A-Z0-9]*\.)|\bReactDOM\b|text\/babel|text\/typescript|\binterface\s+\w+\s*\{/m.test(scripts), '프레임워크·JSX·TypeScript');
+  add(/<React\b|<[A-Z][A-Za-z0-9]*(?:\s+[a-zA-Z]+=\{|\s*\/>)|\bReactDOM\b|\bReact\.(?:createElement|use[A-Z]\w*)|text\/babel|text\/typescript|\binterface\s+\w+\s*\{/m.test(scripts), '프레임워크·JSX·TypeScript');
   return [...issues];
 }
 
-/** 모델 응답에서 <!doctype html>…</html>만 꺼낸다. 형식이 맞지 않으면 null. */
+/** 모델 응답에서 HTML 문서를 꺼낸다.
+ * 브라우저가 그대로 여는 사소한 누락(<!doctype html>, </html>, 끝의 </body>)은 보정하고,
+ * 문서의 시작을 찾지 못하면 null. 잘린 <script>·<style>은 violations()가 따로 잡는다. */
 export function extractHtml(text) {
   if (typeof text !== 'string') return null;
-  let t = text.trim().replace(/^```(?:html)?\s*/i, '').replace(/\s*```\s*$/, '');
-  const start = t.search(/<!doctype\s+html|<html[\s>]/i);
+  let t = text;
+  const start = t.search(/<!doctype\s+html|<html[\s>]|<head[\s>]|<meta[\s>]|<title[\s>]|<style[\s>]|<body[\s>]/i);
+  if (start < 0) return null;
+  t = t.slice(start);
+  const fence = t.indexOf('```');
+  if (fence >= 0) t = t.slice(0, fence);
+  t = t.trim();
   const end = t.toLowerCase().lastIndexOf('</html>');
-  if (start < 0 || end < start) return null;
-  t = t.slice(start, end + 7);
+  if (end >= 0) t = t.slice(0, end + 7);
+  else {
+    if (!/<\/(?:script|style|body|div|main|section)>\s*$/i.test(t)) return null;
+    t = `${t}${/<body[\s>]/i.test(t) && !/<\/body>/i.test(t) ? '\n</body>' : ''}\n</html>`;
+  }
+  if (!/^<!doctype\s+html/i.test(t)) t = `<!doctype html>\n${t}`;
   return t;
+}
+
+/** localStorage·sessionStorage를 창이 열려 있는 동안만 기억하는 메모리 저장소(__memStore)로 바꾼다.
+ * 공개 앱은 sandbox(다른 출처)에서 돌아 브라우저 저장소가 막히므로, 다시 만들지 않고 이렇게 고친다. */
+const MEM_STORE = '<script>var __memStore=(function(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}})();</script>';
+export function neutralizeStorage(html) {
+  const s = String(html);
+  if (!/\b(?:localStorage|sessionStorage)\b/.test(s)) return s;
+  const replaced = s.replace(/\b(?:window\s*\.\s*)?(?:localStorage|sessionStorage)\b/g, '__memStore');
+  const at = replaced.search(/<script\b/i);
+  return at < 0 ? replaced : `${replaced.slice(0, at)}${MEM_STORE}${replaced.slice(at)}`;
+}
+
+/** 그림 문자(이모지)와 그 이음 문자를 지운다. 모델 결과를 다시 만들지 않고 고칠 수 있는 유일한 문체 위반이다. */
+export function stripEmoji(html) {
+  return String(html).replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D\u20E3]/gu, '');
 }
 
 export function htmlBytes(html) {
