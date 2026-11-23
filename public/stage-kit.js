@@ -605,3 +605,22 @@ export function lectureMock(apps, { visible = apps.length, lectureSlug = 'hallym
   if (focused) cue(frame, focused);
   return frame;
 }
+
+/** 인물이 든 큰 장면 그림(페더 포함)과 그 10초 반복 영상. place: 'right'(기본) | 'left' | 'corner'.
+ *  동작 줄이기에서는 멈춘 그림(scene-<key>.webp)만, 인쇄에서는 영상을 감춘다. */
+export function scene(key, { place = 'right' } = {}) {
+  const box = el('div', 'vd-scene-loop');
+  box.dataset.place = place;
+  box.setAttribute('aria-hidden', 'true');
+  if (!assetKey.test(key)) return box;
+  if (still()) {
+    box.append(artImage('', `/art/scene-${key}.webp`));
+  } else {
+    const video = el('video');
+    Object.assign(video, { muted: true, loop: true, autoplay: true, playsInline: true, poster: `/art/scene-${key}.webp`, src: `/art/scene-${key}-loop.mp4` });
+    video.setAttribute('disablepictureinpicture', '');
+    box.append(video);
+    video.play?.().catch(() => {});
+  }
+  return box;
+}

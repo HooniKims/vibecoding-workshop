@@ -538,3 +538,29 @@
 .vd-slide.vd-concept .vd-drawing { top: 24cqh; height: 16cqh; align-items: start; }
 .vd-slide.vd-concept .vd-cover-type strong { font-size: 4.1cqw; }
 .vd-slide.vd-concept .vd-scene-focus strong { font-size: 4.4cqw; }
+/* 인물이 든 큰 장면 그림: 발표 화면 오른쪽 62%, 아래는 자막 띠 위에서 끝난다. 가장자리 페더는 그림에 들어 있다. */
+.vd-stage-art > .vd-scene-loop { position: absolute; right: 0; bottom: 3cqh; width: 64cqw; aspect-ratio: 3 / 2; z-index: 1; }
+.vd-scene-loop :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media print { .vd-scene-loop video { display: none; } }
+/* 1장: 장면 그림 위에는 말풍선·타이머 같은 소품만 둔다. */
+.vd-slide[data-stage="concept-intro"] :is(.sa-intro-flow) { display: none; }
+/* 그림 바탕색과 발표 바탕색의 미세한 차이로 사각 경계가 보이지 않게 한 번 더 번지게 한다. */
+.vd-scene-loop { -webkit-mask-image: radial-gradient(ellipse 62% 66% at 58% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 58% 52%, #000 62%, transparent 100%); }
+/* 2장: 마이크 머리에서 소리 파동이 퍼져 나간다(계속 반복). */
+.vd-mic-waves { position: absolute; width: 0; height: 0; z-index: 1; }
+.vd-mic-waves i { position: absolute; left: -7cqw; top: -7cqw; width: 14cqw; height: 14cqw; border-radius: 50%;
+  border: .38cqw solid #ef775b; opacity: 0; animation: vd-mic-wave 2.8s cubic-bezier(.2, .6, .35, 1) infinite; }
+.vd-mic-waves i:nth-child(2) { animation-delay: .7s; border-color: #f2be4e; }
+.vd-mic-waves i:nth-child(3) { animation-delay: 1.4s; }
+.vd-mic-waves i:nth-child(4) { animation-delay: 2.1s; border-color: #0e635a; }
+@keyframes vd-mic-wave { 0% { transform: scale(.45); opacity: .75; } 100% { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vd-mic-waves { display: none; } }
+@media print { .vd-mic-waves { display: none; } }
+/* 장면 그림 자리: 왼쪽(2–4부 앱 창 장면)과 오른쪽 아래 작은 자리(여섯 단계 길 장면) */
+.vd-stage-art > .vd-scene-loop[data-place="left"] { left: 0; right: auto; width: 58cqw;
+  -webkit-mask-image: radial-gradient(ellipse 64% 68% at 40% 52%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 64% 68% at 40% 52%, #000 60%, transparent 100%); }
+.vd-stage-art > .vd-scene-loop[data-place="corner"] { width: 42cqw; bottom: 6cqh; }
+/* 15장 휴식: 큰 시계와 메모가 왼쪽 절반을 쓰므로 장면은 오른쪽에 작게 */
+.vd-slide[data-stage="live-break"] .vd-stage-art > .vd-scene-loop { width: 40cqw; bottom: 4cqh; }
+/* 22장: 여섯 단계 도식은 왼쪽 2/3, 오른쪽 아래는 오솔길 장면(10장과 같은 배치) */
+.vd-slide[data-stage="live-loop"] .live-loop > .sa { --l: 0%; --t: 2%; --w: 70%; --h: 100%; }

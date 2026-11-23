@@ -1,7 +1,6 @@
 // 2–4부 시연·실습·마무리 장면(11–22장). 장면 규약은 scenes.js에 있다.
 import {
-  plate, character, playCharacters, finishCharacters, typeChat,
-  practiceMock, deployMock, lectureMock, finishMockCues
+  plate, character, playCharacters, finishCharacters, typeChat, practiceMock, deployMock, lectureMock, finishMockCues, scene
 } from './stage-kit.js';
 import { PRACTICE_TEMPLATES, ROULETTE_EXAMPLE, ROULETTE_REQUEST } from './practice-templates.js';
 import { mountRoulette } from './roulette.js';
@@ -82,10 +81,13 @@ function stage(bg, layout, drawStep) {
       const main = wide ? el('div', 'live-main') : drawing;
       const side = el('div', 'live-side');
       root.dataset.liveLayout = layout;
-      art.replaceChildren(plate(bg, { size: 58, ink: 0.72 }), actors);
+      // 인물은 장면 그림 안에 있다. 2–4부 공통 교실 장면은 왼쪽에 깔아 앱 창 모형이 그림 속 TV를 덮게 한다.
+      const key = layout === 'break' ? 'break' : layout === 'loop' ? 'path' : 'classroom';
+      const place = layout === 'wide' ? 'left' : layout === 'loop' ? 'corner' : 'right';
+      art.replaceChildren(scene(key, { place }), actors);
       if (wide) drawing.replaceChildren(side, main);
       if (layout === 'join') drawing.querySelector('[data-deck-slot="join"]').setAttribute('data-deck-control', '');
-      if (layout === 'break') {
+      if (false) { // 휴식 장면 그림에 창과 인물이 있어 벽시계 그림은 쓰지 않는다.
         const clock = el('img', 'live-wall-clock');
         clock.src = '/art/workshop-classroom-clock.webp';
         clock.alt = '';
@@ -137,7 +139,7 @@ function stage(bg, layout, drawStep) {
         side.replaceChildren();
         drawStep({
           index, data, drawing, show, speak, after,
-          cast: (...figures) => actors.append(...figures)
+          cast: () => {} // 따로 선 캐릭터는 쓰지 않는다(장면 그림 속 인물로 대신)
         });
         playCharacters(actors);
       }
