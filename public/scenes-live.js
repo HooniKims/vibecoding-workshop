@@ -45,8 +45,12 @@ function note(title, text) {
   return node;
 }
 
-function actor(name, x, y, width, start = 100) {
-  return character(name, { start, duration: 1500, at: { x, y, width } });
+// 캐릭터는 기본으로 멈춘 자세. move가 참일 때만(코코가 AI로 일하는 순간) 짧게 움직인다.
+// 크기는 처음 배치값의 1.4배: 선생님이 화면 높이의 40% 안팎이 되게.
+function actor(name, x, y, width, start = 100, move = false) {
+  // 선생님 그림은 정사각(키 94%), 코코는 480×440(키 79%)이라 같은 키가 되게 배율을 다르게 준다.
+  const at = { x, y, width: width * (name.startsWith('teacher-') ? 1.22 : 1.4) };
+  return move ? character(name, { start, duration: 1500, at }) : character(name, { at, still: true });
 }
 
 function finishAnimations(layers) {
@@ -219,12 +223,12 @@ export const live = {
   }),
 
   'live-template': stage('classroom', 'wide', ({ index, show, cast }) => {
-    cast(actor(['teacher-point', 'koko-type', 'koko-inspect'][index], 16, 62, 22));
+    cast(actor(['teacher-point', 'koko-type', 'koko-inspect'][index], 16, 62, 22, 300, index === 1));
     show(practiceMock({ step: index + 1 }));
   }),
 
   'live-deploy': stage('classroom', 'wide', ({ index, show, speak, after, cast }) => {
-    cast(actor(['koko-carry', 'teacher-scan', 'teacher-think'][index], 16, 61, 23));
+    cast(actor(['koko-carry', 'teacher-scan', 'teacher-think'][index], 16, 61, 23, 300, index === 0));
     if (index === 0) {
       show(deploy(0));
       after(1160, () => show(deploy(1)));
@@ -239,7 +243,7 @@ export const live = {
 
   'live-revise': stage('classroom', 'wide', ({ index, show, speak, after, cast }) => {
     if (index === 0) {
-      cast(actor('teacher-talk', 12, 55, 17), actor('koko-type', 22, 71, 14, 760));
+      cast(actor('teacher-talk', 12, 58, 17), actor('koko-type', 25, 66, 14));
       speak([
         { role: 'teacher', text: ROULETTE_REQUEST },
         { role: 'assistant', text: '지금 발표할 모둠과 다음 모둠을 나란히 보여 주는 v2를 만들었어요.' }
@@ -275,7 +279,7 @@ export const live = {
   }),
 
   'live-prompt': stage('toolkit', 'wide', ({ index, show, after, cast }) => {
-    cast(actor(['koko-listen', 'teacher-talk', 'koko-type'][index], 16, 64, 22));
+    cast(actor(['koko-listen', 'teacher-talk', 'koko-type'][index], 16, 64, 22, 300, index === 2));
     const edited = {
       prompt: editedPrompt, roulette: editedRoulette,
       emphasis: ['바다, 하늘, 나무, 햇살 모둠', editedRoulette.drawLabel]
@@ -309,7 +313,7 @@ export const live = {
   }),
 
   'live-redeploy': stage('toolkit', 'wide', ({ index, show, after, cast }) => {
-    cast(actor(['koko-carry', 'teacher-scan', 'teacher-point'][index], 16, 64, 22));
+    cast(actor(['koko-carry', 'teacher-scan', 'teacher-point'][index], 16, 64, 22, 300, index === 0));
     if (index === 0) show(deployV2(after));
     else if (index === 1) show(phone(after));
     else show(note('바꾼 이유 한 줄', '뒤에서도 다음 모둠이 보이게 글자를 키웠어요.'));

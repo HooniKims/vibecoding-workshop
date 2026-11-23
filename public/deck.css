@@ -535,4 +535,6 @@
 .vd-slide.vd-concept .vd-drawing { right: 56cqw; }
 .vd-slide.vd-concept .vd-cover-type strong { font-size: 4.6cqw; }
 /* 개념편: 큰 글자는 제목 바로 아래, 그 아래는 캐릭터 자리 */
-.vd-slide.vd-concept .vd-drawing { top: 26cqh; height: 20cqh; align-items: start; }
+.vd-slide.vd-concept .vd-drawing { top: 24cqh; height: 16cqh; align-items: start; }
+.vd-slide.vd-concept .vd-cover-type strong { font-size: 4.1cqw; }
+.vd-slide.vd-concept .vd-scene-focus strong { font-size: 4.4cqw; }

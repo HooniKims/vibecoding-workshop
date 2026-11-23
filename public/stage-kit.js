@@ -67,14 +67,16 @@ export function plate(key, { anchor, ink = 0.68, size = 48 } = {}) {
 }
 
 /** Return a sprite. A duration of zero holds the idle pose. Cue times are milliseconds. */
-export function character(name, { start = 0, duration = 1500, settle = name, at, temporary = false } = {}) {
+export function character(name, { start = 0, duration = 1500, settle = name, at, temporary = false, still = false } = {}) {
   const node = el('span', 'sk-character');
   node.setAttribute('aria-hidden', 'true');
   node.dataset.skCharacter = name;
   node.dataset.start = number(start, 0);
   node.dataset.duration = number(duration, 1500);
   node.dataset.clip = artSource(name, 'character-', '.gif', temporary);
-  node.dataset.pose = 'idle';
+  node.dataset.pose = still ? 'settled' : 'idle';
+  // still: 움직이지 않고 그 자세의 멈춘 그림(character-<name>.webp)만 보인다.
+  if (still) { node.dataset.still = '1'; node.dataset.duration = 0; node.dataset.clip = ''; }
   place(node, at);
   node.style.setProperty('--sk-actor-size', number(at?.width, 19, 1, 100) + '%');
   node.append(
@@ -109,7 +111,7 @@ function loadClip(path) {
 export function finishCharacters(root) {
   for (const actor of actorsIn(root)) {
     actorRuns.get(actor)?.();
-    actor.dataset.pose = Number(actor.dataset.duration) ? 'settled' : 'idle';
+    actor.dataset.pose = actor.dataset.still || Number(actor.dataset.duration) ? 'settled' : 'idle';
   }
 }
 
@@ -120,6 +122,7 @@ export function playCharacters(root) {
   }
   for (const actor of actorsIn(root)) {
     actorRuns.get(actor)?.();
+    if (actor.dataset.still) continue;
     actor.dataset.pose = 'idle';
     const { clip, start, duration } = actor.dataset;
     if (!clip || !Number(duration)) continue;
