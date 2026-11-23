@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+data/
+.DS_Store
+node_modules/
+_deploy/
+_backup_before_90min/
+_qa/
+_tasks/

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>바이브코딩 개념편 · 영상 모드</title>
+  <link rel="stylesheet" href="/deck.css">
+  <link rel="stylesheet" href="/presentation-theme.css">
+  <link rel="stylesheet" href="/stage-illustrations.css">
+  <link rel="stylesheet" href="/video.css">
+</head>
+<body>
+  <div class="video-viewport"><div class="video-stage" id="video-stage"></div></div>
+  <div class="video-hud" id="video-hud">
+    <button type="button" data-act="play">재생</button>
+    <button type="button" data-act="prev">← 이전 단계</button>
+    <button type="button" data-act="next">다음 단계 →</button>
+    <span class="video-time" id="video-time">00:00 / 00:00</span>
+    <button type="button" data-act="srt">자막 SRT 받기</button>
+    <button type="button" data-act="chapters">유튜브 챕터 복사</button>
+    <span class="video-now" id="video-now"></span>
+  </div>
+  <script type="module" src="/video.js"></script>
+</body>
+</html>

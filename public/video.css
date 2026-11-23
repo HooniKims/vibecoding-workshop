@@ -1,0 +1,15 @@
+/* 1부 개념편 영상 모드. 1920×1080 무대 하나만 보여 준다. ?record=1이면 조작 막대를 숨긴다. */
+html, body { margin: 0; height: 100%; background: #121b2c; overflow: hidden; }
+.video-viewport { position: fixed; inset: 0 0 56px; display: grid; place-items: center; overflow: hidden; }
+.video-stage { width: 1920px; height: 1080px; flex: none; transform-origin: center; transform: scale(var(--fit, 1)); background: #f7f1e5; overflow: hidden; }
+.video-stage :is(.vd-outline, .vd-step-announcement, .vd-dock) { display: none !important; }
+.video-hud {
+  position: fixed; inset: auto 0 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  background: #0c1422; color: #e9eef8; font: 14px/1 "Apple SD Gothic Neo", sans-serif;
+}
+.video-hud button { padding: 8px 12px; border: 1px solid #3a4a66; border-radius: 6px; background: #1a2740; color: inherit; font: inherit; cursor: pointer; }
+.video-time { font-variant-numeric: tabular-nums; margin-inline: 8px; }
+.video-now { margin-inline-start: auto; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.is-record .video-hud { display: none; }
+html.is-record .video-viewport { inset: 0; place-items: start; }
+html.is-record .video-stage { transform: none; }

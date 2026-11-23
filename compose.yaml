@@ -1,0 +1,27 @@
+# NAS 운영(vibecoding.alluser.kr): 호스트 포트를 열지 않는다.
+# Nginx Proxy Manager(npm-app)와 같은 Docker 네트워크 npm_default에 붙고,
+# NPM 프록시 호스트는 vibecoding.alluser.kr → http://vibecoding:3210 으로 전달한다(인증서는 *.alluser.kr).
+# 비밀번호와 API 키는 같은 폴더의 .env에서 읽는다.
+name: vibecoding
+services:
+  workshop:
+    build: .
+    image: vibecoding-workshop
+    container_name: vibecoding
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3210"
+      DATA_DIR: /app/data
+    volumes:
+      - workshop-data:/app/data
+    networks:
+      - npm_default
+
+volumes:
+  workshop-data:
+
+networks:
+  npm_default:
+    external: true

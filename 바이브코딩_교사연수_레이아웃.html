@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 수업에 필요한 작은 도구 만들기 · 슬라이드 레이아웃</title>
+<link rel="stylesheet" href="public/deck.css"><link rel="stylesheet" href="public/presentation-theme.css"><link rel="stylesheet" href="public/stage-illustrations.css">
+<style>
+*{box-sizing:border-box}body{background:#121b2c;color:#fff9ed;font:500 16px/1.5 Paper,sans-serif;margin:0}main{max-width:1200px;margin:auto;padding:2.5vw 2vw}h1{font-size:clamp(24px,3.1vw,44px);margin:0}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:#fae3a8}figure{margin:2em 0 0}figcaption{margin-bottom:.5em}.vd-slide *,.vd-slide *::before,.vd-slide *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+</style></head><body><main><h1>내 수업에 필요한 작은 도구 만들기</h1>
+<p>강의 슬라이드에서 여덟 장면을 골랐습니다. 발표를 넘기거나 학생용 앱을 만들려면 개발 서버를 여세요.</p>
+<nav><a href="http://127.0.0.1:3210/host">강사 발표 화면</a><a href="http://localhost:3210/?view=practice">브라우저 실습</a></nav>
+<figure><figcaption>1장 · 바이브코딩이란? · 1단계</figcaption><article class="vd-slide vd-slide--cover" data-slide="1" aria-label="1장 바이브코딩이란?" data-step="0" style="--active-step: 0;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="toolkit" data-phase="0"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-toolkit.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s1" data-stage-art="1" aria-hidden="true">
+    <div class="sa1-desk sa-cut-img" style="left:0%;top:46%;width:36cqw;" data-explain-motion="" data-only="0"><img class="sa-img " src="public/art/workshop-scene-plan.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div>
+    <div class="sa-sprite sa1-laptop sa-cut-img" style="left:38%;top:38%;width:56cqw;" data-explain-motion="" data-only="0"><img class="sa-img " src="public/art/origin-laptop.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"><span class="sa-fb"><svg class="sa-svg " viewBox="0 0 100 70" aria-hidden="true" focusable="false"><rect x="18" y="8" width="64" height="44" rx="5" fill="#0e635a"></rect><rect x="23" y="13" width="54" height="34" rx="2" fill="#fffaf0"></rect>
+    <rect x="28" y="19" width="26" height="4" rx="2" fill="#efbd58"></rect><rect x="28" y="27" width="38" height="4" rx="2" fill="#9cc3b8"></rect><rect x="28" y="35" width="20" height="4" rx="2" fill="#ef775b"></rect>
+    <path d="M8 56h84l-6 8H14z" fill="#d9a35f"></path></svg></span></div>
+    <div class="sa1-ask sa-cut" style="left:2%;top:0%;width:68cqw;" data-explain-motion="" data-only="0"><small>선생님</small><b data-explain-motion="">우리 반 발표 순서를<br>정해 줘.</b></div>
+    <div class="sa-intro-flow" data-only="1">
+      <img class="sa-img sa-intro-speech" src="public/art/origin-speech.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1">
+      <span class="sa-intro-arrow" data-explain-motion="" aria-hidden="true">→</span>
+      <div class="sa-intro-code sa-code sa-cut">
+        <div class="sa-code-bar"><i></i><i></i><i></i></div>
+        <i class="sa-line sa-code-line" style="--i:0" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:1" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:2" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:3" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:4" data-explain-motion=""></i>
+      </div>
+      <span class="sa-intro-prompt-label">내 말로 부탁</span>
+      <span class="sa-intro-code-label">AI가 코드로</span>
+    </div>
+    <div class="sa-app sa-cut" style="left:0%;top:0%;width:56cqw;" data-explain-motion="" data-only="2"><div class="sa-app-bar"><i></i><i></i><i></i><b>우리 반 발표 순서</b><em>실행</em></div><div class="sa-app-body"><ol class="sa-order "><li style="--i:0;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>1</em><span class="sa-ticket" data-g="2"><b>3모둠</b></span></li><li style="--i:1;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>2</em><span class="sa-ticket" data-g="0"><b>1모둠</b></span></li><li style="--i:2;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>3</em><span class="sa-ticket" data-g="3"><b>4모둠</b></span></li><li style="--i:3;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>4</em><span class="sa-ticket" data-g="1"><b>2모둠</b></span></li></ol></div></div>
+    <svg class="sa-path " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-only="2">
+    <defs><mask id="scene-1-0-sa1n" maskUnits="userSpaceOnUse"><path d="M30 50 C 30 58, 34 60, 40 62" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M30 50 C 30 58, 34 60, 40 62" class="sa-path-line" mask="url(#scene-1-0-sa1n)"></path>
+  </svg>
+    <div class="sa-nownext" style="left:14%;top:60%;width:84cqw;" data-only="2">
+  <div class="sa-now" data-explain-motion=""><small>지금</small><span class="sa-ticket" data-g="2"><b>3모둠</b></span></div>
+  <div class="sa-next" data-explain-motion=""><small>다음</small><span class="sa-ticket" data-g="0" data-explain-motion=""><b>1모둠</b></span></div></div>
+    <span class="sa-chip sa-chip--gold sa1-bigger" style="left:62%;top:6%;width:34cqw;" data-explain-motion="" data-only="2">다음 순서도 크게</span></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">바이브코딩의 뜻 / 01 · 22</span></header>
+    <h2 class="vd-title"><em>바이브코딩</em>이란?</h2>
+    <div class="vd-drawing"><div class="vd-cover-type">
+    <strong data-explain-motion="" data-cue="" style="--delay:100ms">만들고 싶은 것을</strong>
+    <strong data-explain-motion="" data-cue="" style="--delay:245ms">내 말로 부탁합니다</strong>
+  </div></div>
+    <p class="vd-caption">바이브코딩은 만들고 싶은 프로그램을 말이나 글로 설명하고, AI가 작성한 코드를 실행해 보며 고쳐 가는 방식입니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 1.51515%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>사람의 말로 부탁합니다</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>바이브코딩은 만들고 싶은 프로그램을 말이나 글로 설명하고, AI가 작성한 코드를 실행해 보며 고쳐 가는 방식입니다.</p>
+     </li><li data-beat="1" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>AI가 코드 초안을 씁니다</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>AI가 선생님의 부탁을 읽고 컴퓨터가 실행할 명령을 씁니다. 그 명령을 코드라고 합니다.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>써 보고 다시 말합니다</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>순서를 뽑아 보니 다음 모둠이 잘 안 보입니다. “다음 모둠 이름도 크게 보여 줘.” 이렇게 직접 써 보고 바꿀 점을 다시 말합니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">1/3단계 · 사람의 말로 부탁합니다</span></article></figure>
+<figure><figcaption>2장 · 카파시는 왜 ‘바이브코딩’이라 불렀을까? · 2단계</figcaption><article class="vd-slide vd-slide--cover" data-slide="2" aria-label="2장 카파시는 왜 ‘바이브코딩’이라 불렀을까?" data-step="1" style="--active-step: 1;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="toolkit" data-phase="1"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-toolkit.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s2" data-stage-art="2" aria-hidden="true">
+    <div class="sa-sprite sa-hero sa-hero--mic sa-cut-img" style="left:50%;top:4%;width:44cqw;" data-explain-motion=""><img class="sa-img " src="public/art/origin-mic.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"><span class="sa-fb"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="34" y="6" width="32" height="52" rx="16" fill="#0e635a"></rect><path d="M40 18h20M40 28h20M40 38h20" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M24 40a26 26 0 0 0 52 0" fill="none" stroke="#efbd58" stroke-width="6" stroke-linecap="round"></path><rect x="47" y="66" width="6" height="16" fill="#d9a35f"></rect><rect x="30" y="82" width="40" height="8" rx="4" fill="#d9a35f"></rect></svg></span></div>
+    <div class="sa-cal sa-cut" style="left:0%;top:0%;width:30cqw;" data-explain-motion="" data-only="0"><b>2025</b><strong>2월</strong><span>주말 프로젝트</span></div>
+    <div class="sa-post sa-cut" style="left:4%;top:50%;width:42cqw;" data-explain-motion="" data-only="0"><div class="sa-post-head"><i class="sa-avatar"></i><b>안드레이 카파시</b></div><i class="sa-line " style="--i:0" data-explain-motion=""></i><i class="sa-line " style="--i:1" data-explain-motion=""></i><i class="sa-line " style="--i:2" data-explain-motion=""></i></div>
+    <div class="sa-waves" style="left:36%;top:22%;width:18cqw;" data-only="1"><i style="--i:0" data-explain-motion=""></i><i style="--i:1" data-explain-motion=""></i><i style="--i:2" data-explain-motion=""></i></div>
+    <div class="sa-code sa-code--blur sa-cut" style="left:0%;top:0%;width:36cqw;" data-explain-motion="" data-only="1"><div class="sa-code-bar"><i></i><i></i><i></i></div><div class="sa-scroll" data-explain-motion=""><i class="sa-line sa-code-line" style="--i:0" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:1" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:2" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:3" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:4" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:5" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:6" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:7" data-explain-motion=""></i><i class="sa-line sa-code-line" style="--i:8" data-explain-motion=""></i></div></div>
+    <span class="sa-chip sa-chip--dark" style="left:2%;top:41%;width:30cqw;" data-only="1">말로 수정 요청</span>
+    <div class="sa-run" style="left:14%;top:52%;width:10cqw;" data-explain-motion="" data-only="1"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#ef775b"></circle><path d="M40 30v40l32-20z" fill="#fff8e5"></path></svg></div>
+    <div class="sa-game sa-cut-img" style="left:0%;top:62%;width:40cqw;" data-explain-motion="" data-only="1"><img class="sa-img " src="public/art/intro-era-game.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div>
+    <div class="sa-vibe" style="left:0%;top:8%;width:52cqw;" data-only="2"><b style="--i:0" data-explain-motion="">v</b><b style="--i:1" data-explain-motion="">i</b><b style="--i:2" data-explain-motion="">b</b><b style="--i:3" data-explain-motion="">e</b><small data-explain-motion="">coding</small></div>
+    <svg class="sa-path " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-only="2">
+    <defs><mask id="scene-2-1-sa2a" maskUnits="userSpaceOnUse"><path d="M22 70 C 30 92, 70 96, 84 76" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M22 70 C 30 92, 70 96, 84 76" class="sa-path-line" mask="url(#scene-2-1-sa2a)"></path>
+  </svg>
+    <span class="sa-chip sa-chip--gold" style="left:2%;top:58%;width:46cqw;" data-only="2">결과를 보고 → 다시 말하기</span></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">이름의 유래 / 02 · 22</span></header>
+    <h2 class="vd-title">카파시는 왜 <em>바이브코딩</em>이라 불렀을까?</h2>
+    <div class="vd-drawing"><div class="vd-cover-type">
+    <strong data-explain-motion="" data-cue="" style="--delay:100ms">말로 수정을 부탁하고</strong>
+    <strong data-explain-motion="" data-cue="" style="--delay:245ms">바로 실행해 봅니다</strong>
+  </div></div>
+    <p class="vd-caption">카파시는 음성으로 AI에게 수정을 부탁했습니다. AI가 코드를 어떻게 바꿨는지 일일이 읽지 않고 프로그램을 실행해 봤다고 썼습니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 7.57576%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>2025년 2월의 글</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>AI 연구자 안드레이 카파시는 주말에 작은 프로그램을 만들던 경험을 소셜 미디어에 소개했습니다.</p>
+     </li><li data-beat="1" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>키보드에서 손을 떼고</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>카파시는 음성으로 AI에게 수정을 부탁했습니다. AI가 코드를 어떻게 바꿨는지 일일이 읽지 않고 프로그램을 실행해 봤다고 썼습니다.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>그가 붙인 이름</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>영어로 ‘vibe’는 느낌이나 분위기를 뜻합니다. 카파시는 실행한 화면을 보고 감을 잡아 다음 수정을 말하는 방식에 이 이름을 붙였습니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">2/3단계 · 키보드에서 손을 떼고</span></article></figure>
+<figure><figcaption>4장 · 등촌 룰렛에서 우리 반 발표 순서로 · 2단계</figcaption><article class="vd-slide vd-slide--race" data-slide="4" aria-label="4장 등촌 룰렛에서 우리 반 발표 순서로" data-step="1" style="--active-step: 1;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="stage" data-phase="1"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-stage.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s4" data-stage-art="4" aria-hidden="true"></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">강사가 만든 등촌 룰렛 / 04 · 22</span></header>
+    <h2 class="vd-title">오늘은 <em>어느 모둠부터</em> 발표할까요?</h2>
+    <div class="vd-drawing"><div class="vd-race-scene"><div class="vd-race-media" data-deck-control="">
+    <img class="vd-race-poster" src="public/media/deungchon-race-poster.webp" alt="등촌 룰렛에서 구슬들이 장애물 사이를 달리는 실제 화면" data-guarded="1" loading="lazy">
+    <button type="button" class="vd-race-toggle" aria-pressed="false" disabled="">레이스 재생</button>
+    <span class="vd-race-error" role="status"></span>
+  </div>
+    <div class="vd-race-note" aria-hidden="true"><strong data-explain-motion="" data-cue="" style="--delay:70ms">도착 순서가 발표 순서</strong>
+      <span>2모둠 → 3모둠 → 1모둠 → 4모둠</span></div></div></div>
+    <p class="vd-caption">‘순서 정하기’에서는 먼저 도착한 구슬이 1등입니다. 마지막 구슬까지 도착하면 전체 순서를 알 수 있습니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 16.6667%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>등촌 룰렛 한 판</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>네 모둠의 구슬이 등촌 룰렛의 스피드웨이에서 출발합니다. 어느 구슬이 먼저 도착할까요?</p>
+     </li><li data-beat="1" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>도착한 차례대로</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>‘순서 정하기’에서는 먼저 도착한 구슬이 1등입니다. 마지막 구슬까지 도착하면 전체 순서를 알 수 있습니다.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>우리 반에서 쓸 부분</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>오늘은 네 모둠의 이름을 적고 발표 차례를 뽑는 앱을 만듭니다. 순서를 어떻게 보여 줄지는 선생님이 정합니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">2/3단계 · 도착한 차례대로</span></article></figure>
+<figure><figcaption>6장 · 프런트엔드 · 1단계</figcaption><article class="vd-slide vd-slide--split" data-slide="6" aria-label="6장 프런트엔드" data-step="0" style="--active-step: 0;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="blocks" data-phase="0"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-blocks.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s6" data-stage-art="6" aria-hidden="true">
+    <div class="sa-monitor sa-cut" style="left:4%;top:0%;width:64cqw;" data-explain-motion="">
+      <div class="sa-mon-face sa-mon-face--game" data-only="0">
+        <div class="sa-ground"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="sa-hero-block" data-explain-motion=""><i></i><i></i></span><span class="sa-puff" data-explain-motion=""></span>
+        <span class="sa-mon-coin"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#e9a92e"></circle><circle cx="50" cy="50" r="34" fill="#f5c85a" stroke="#d99a24" stroke-width="4"></circle>
+    <text x="50" y="66" text-anchor="middle" font-size="44" font-weight="800" fill="#b8761a">1</text></svg></span></div>
+      <div class="sa-mon-face sa-mon-face--chat" data-only="1">
+        <span class="sa-bub sa-bub--ai"><i class="sa-line " style="--i:0" data-explain-motion=""></i><i class="sa-line " style="--i:1" data-explain-motion=""></i></span>
+        <span class="sa-bub sa-bub--me" data-explain-motion=""><i class="sa-line " style="--i:0" data-explain-motion=""></i><i class="sa-line " style="--i:1" data-explain-motion=""></i></span>
+        <div class="sa-composer"><span><i class="sa-line " style="--i:0" data-explain-motion=""></i></span><b class="sa-send" data-explain-motion="">보내기</b></div></div>
+      <div class="sa-mon-face sa-mon-face--app" data-only="2">
+        <b class="sa-draw-btn" data-explain-motion="">순서 뽑기</b>
+        <ol class="sa-order "><li style="--i:0;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>1</em><span class="sa-ticket" data-g="2"><b>3모둠</b></span></li><li style="--i:1;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>2</em><span class="sa-ticket" data-g="0"><b>1모둠</b></span></li><li style="--i:2;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>3</em><span class="sa-ticket" data-g="3"><b>4모둠</b></span></li><li style="--i:3;--fx:0cqw;--fy:0cqh" data-explain-motion=""><em>4</em><span class="sa-ticket" data-g="1"><b>2모둠</b></span></li></ol></div>
+      <i class="sa-mon-neck"></i><i class="sa-mon-foot"></i></div>
+    <div class="sa-keycap" style="left:78%;top:52%;width:16cqw;" data-explain-motion="" data-only="0"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="6" y="10" width="88" height="80" rx="16" fill="#fffaf0" stroke="#476c60" stroke-width="5"></rect><path d="M28 50h40M54 34l16 16-16 16" fill="none" stroke="#0e635a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <i class="sa-tap" style="left:60%;top:56%;width:9cqw;--i:0" data-explain-motion="" data-only="1"></i>
+    <i class="sa-tap" style="left:10%;top:6%;width:9cqw;--i:0" data-explain-motion="" data-only="2"></i>
+    <span class="sa-chip sa-chip--dark" style="left:70%;top:84%;width:30cqw;" data-only="0">방향키 → 이동</span>
+    <span class="sa-chip sa-chip--dark" style="left:70%;top:84%;width:30cqw;" data-only="1">보내기 → 말풍선</span>
+    <span class="sa-chip sa-chip--gold" style="left:70%;top:6%;width:30cqw;" data-only="2">뽑기 → 발표 순서</span>
+    <span class="sa-chip sa-chip--line" style="left:70%;top:84%;width:30cqw;" data-only="2">브라우저에서 섞기</span></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">프런트엔드 / 06 · 22</span></header>
+    <h2 class="vd-title">눈으로 보고 손으로 누르는 <em>화면</em></h2>
+    <div class="vd-drawing"><div class="vd-scene-focus" data-explain-motion="" data-cue="" style="--delay:65ms">
+    <strong>게임 화면</strong>
+    <p>캐릭터가 한 칸 옮겨 감</p>
+  </div></div>
+    <p class="vd-caption">프런트엔드는 쓰는 사람이 눈으로 보고 손으로 누르는 부분입니다. 게임에서는 방향키에 따라 캐릭터가 움직이는 화면입니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 24.2424%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>보고 누르는 부분</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>프런트엔드는 쓰는 사람이 눈으로 보고 손으로 누르는 부분입니다. 게임에서는 방향키에 따라 캐릭터가 움직이는 화면입니다.</p>
+     </li><li data-beat="1" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>내 실습의 채팅</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>‘내 실습’에서 입력창에 부탁을 적고 ‘보내기’를 누르면, 내 말이 말풍선으로 올라갑니다. 이 화면도 프런트엔드입니다.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>뽑은 순서가 뜨는 곳</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>우리 앱에서 ‘순서 뽑기’를 누르면 모둠 이름이 순서대로 뜹니다. 명단을 쓰고 결과를 보는 곳이 프런트엔드입니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">1/3단계 · 보고 누르는 부분</span></article></figure>
+<figure><figcaption>9장 · 바이브코딩의 과정 · 2단계</figcaption><article class="vd-slide vd-slide--lifecycle" data-slide="9" aria-label="9장 바이브코딩의 과정" data-step="1" style="--active-step: 1;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="classroom" data-phase="1"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-classroom.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s9" data-stage-art="9" aria-hidden="true">
+    <svg class="sa-life-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="sa-life-base" d="M8.5 70 C16.5 70, 17.3 32, 25.3 32"></path>
+    <path class="sa-life-run" d="M8.5 70 C16.5 70, 17.3 32, 25.3 32" pathLength="1" data-seg="0" data-explain-motion=""></path><path class="sa-life-base" d="M25.3 32 C33.3 32, 34.1 70, 42.1 70"></path>
+    <path class="sa-life-run" d="M25.3 32 C33.3 32, 34.1 70, 42.1 70" pathLength="1" data-seg="1" data-explain-motion=""></path><path class="sa-life-base" d="M42.1 70 C50.1 70, 50.9 32, 58.9 32"></path>
+    <path class="sa-life-run" d="M42.1 70 C50.1 70, 50.9 32, 58.9 32" pathLength="1" data-seg="2" data-explain-motion=""></path><path class="sa-life-base" d="M58.9 32 C66.9 32, 67.7 70, 75.7 70"></path>
+    <path class="sa-life-run" d="M58.9 32 C66.9 32, 67.7 70, 75.7 70" pathLength="1" data-seg="3" data-explain-motion=""></path><path class="sa-life-base" d="M75.7 70 C83.7 70, 84.5 32, 92.5 32"></path>
+    <path class="sa-life-run" d="M75.7 70 C83.7 70, 84.5 32, 92.5 32" pathLength="1" data-seg="4" data-explain-motion=""></path>
+    <path class="sa-life-loop" d="M89.5 10 C86.5 -6, 64.9 -6, 61.9 10" pathLength="1" data-explain-motion=""></path>
+  </svg>
+    <div class="sa-life sa-cut" style="left:1%;top:46%;width:15cqw;" data-st="0" data-pair="0" data-explain-motion="">
+  <span class="sa-life-no"><em>1</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><img class="sa-img " src="public/art/workshop-scene-plan.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div><b>기획</b></div><div class="sa-life sa-cut" style="left:17.8%;top:8%;width:15cqw;" data-st="1" data-pair="0" data-explain-motion="">
+  <span class="sa-life-no"><em>2</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><img class="sa-img " src="public/art/origin-speech.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div><b>AI에 부탁</b></div><div class="sa-life sa-cut" style="left:34.6%;top:46%;width:15cqw;" data-st="2" data-pair="1" data-explain-motion="">
+  <span class="sa-life-no"><em>3</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><img class="sa-img " src="public/art/origin-laptop.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div><b>실행·검증</b></div><div class="sa-life sa-cut" style="left:51.4%;top:8%;width:15cqw;" data-st="3" data-pair="1" data-explain-motion="">
+  <span class="sa-life-no"><em>4</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><img class="sa-img " src="public/art/workshop-scene-request.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div><b>수정</b></div><div class="sa-life sa-cut" style="left:68.2%;top:46%;width:15cqw;" data-st="4" data-pair="2" data-explain-motion="">
+  <span class="sa-life-no"><em>5</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6 46 94 10 70 88 48 62z" fill="#fffaf0" stroke="#c9a464" stroke-width="3" stroke-linejoin="round"></path>
+    <path d="M48 62 94 10 40 54z" fill="#efd9a8"></path><path d="M48 62l-4 22 14-14z" fill="#d5b26c"></path></svg></div><b>배포</b></div><div class="sa-life sa-cut" style="left:85%;top:8%;width:15cqw;" data-st="5" data-pair="2" data-explain-motion="">
+  <span class="sa-life-no"><em>6</em><i><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span><span class="sa-life-now">지금</span>
+  <div class="sa-life-art"><img class="sa-img " src="public/art/workshop-scene-versions.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div><b>사후 관리</b></div>
+    <span class="sa-life-token" style="left:20.400000000000002%;top:0.5%;width:7cqw;--fx:-16.8cqw;--fy:38cqh" data-only="0" data-explain-motion=""><i></i><b>부탁문</b></span>
+    <span class="sa-life-token" style="left:54%;top:0.5%;width:7cqw;--fx:-16.799999999999997cqw;--fy:38cqh" data-only="1" data-explain-motion=""><i></i><b>v2</b></span>
+    <span class="sa-life-token" style="left:87.6%;top:0.5%;width:7cqw;--fx:-16.799999999999997cqw;--fy:38cqh" data-only="2" data-explain-motion=""><i></i><b>주소</b></span>
+    <span class="sa-chip sa-chip--coral sa-life-loop-tag" style="left:62%;top:0%;width:24cqw;" data-explain-motion="" data-only="2">피드백 → 다시 수정</span></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">바이브코딩의 과정 / 09 · 22</span></header>
+    <h2 class="vd-title">발표 순서표 하나, <em>어떻게 만들까요?</em></h2>
+    <div class="vd-drawing"></div>
+    <p class="vd-caption">직접 뽑아서 네 모둠이 한 번씩 나오는지 봅니다. 다음 차례를 찾기 어렵다면 “다음 모둠도 크게 보여 줘.”라고 부탁하고 다시 뽑아 봅니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 39.3939%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>기획하고 AI에 부탁하기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>발표를 앞둔 네 모둠이 묻습니다. “누가 먼저 해요?” 차례를 정할 도구가 필요하겠네요. AI에게 “네 모둠의 발표 순서를 뽑아 줘.”라고 부탁합니다.</p>
+     </li><li data-beat="1" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>실행해 보고 고치기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>직접 뽑아서 네 모둠이 한 번씩 나오는지 봅니다. 다음 차례를 찾기 어렵다면 “다음 모둠도 크게 보여 줘.”라고 부탁하고 다시 뽑아 봅니다.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>배포와 사후 관리</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>학교 서버에 올리고 주소를 동료에게 건넵니다. 수업에서 어떤 점이 불편했는지 물어보고, 고친 버전을 같은 주소에 올립니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">2/3단계 · 실행해 보고 고치기</span></article></figure>
+<figure><figcaption>13장 · 시연 ④ 다음 모둠도 크게 보기 · 3단계</figcaption><article class="vd-slide vd-slide--app" data-slide="13" aria-label="13장 시연 ④ 다음 모둠도 크게 보기" data-step="2" style="--active-step: 2;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="classroom" data-phase="2"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-classroom.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s13" data-stage-art="13" aria-hidden="true">
+    <svg class="sa-path " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-only="0">
+    <defs><mask id="scene-13-2-sa13a" maskUnits="userSpaceOnUse"><path d="M2 80 C 14 30, 30 90, 50 44" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M2 80 C 14 30, 30 90, 50 44" class="sa-path-line" mask="url(#scene-13-2-sa13a)"></path>
+  </svg>
+    <div class="sa-plane" style="left:52%;top:10%;width:12cqw;" data-explain-motion="" data-only="0"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6 46 94 10 70 88 48 62z" fill="#fffaf0" stroke="#c9a464" stroke-width="3" stroke-linejoin="round"></path>
+    <path d="M48 62 94 10 40 54z" fill="#efd9a8"></path><path d="M48 62l-4 22 14-14z" fill="#d5b26c"></path></svg></div>
+    <span class="sa-chip sa-chip--dark" style="left:0%;top:2%;width:40cqw;" data-only="0">지금 · 다음을 크게</span>
+    <div class="sa-nownext" style="left:0%;top:6%;width:76cqw;" data-only="1">
+  <div class="sa-now" data-explain-motion=""><small>지금</small><span class="sa-ticket" data-g="2"><b>3모둠</b></span></div>
+  <div class="sa-next" data-explain-motion=""><small>다음</small><span class="sa-ticket" data-g="0" data-explain-motion=""><b>1모둠</b></span></div></div>
+    <div class="sa-nownext" style="left:0%;top:6%;width:76cqw;" data-only="2">
+  <div class="sa-now" data-explain-motion=""><small>지금</small><span class="sa-ticket" data-g="0"><b>1모둠</b></span></div>
+  <div class="sa-next" data-explain-motion=""><small>다음</small><span class="sa-ticket" data-g="3" data-explain-motion=""><b>4모둠</b></span></div></div>
+    <span class="sa-done" style="left:0%;top:24%;width:20cqw;" data-only="2" data-explain-motion=""><span class="sa-ticket" data-g="2"><b>3모둠</b></span></span>
+    <div class="sa-sprite sa-rmic sa-rmic--strip" style="left:80%;top:0%;width:18cqw;" data-explain-motion=""><img class="sa-img " src="public/art/roulette-microphone.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"><span class="sa-fb"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="34" y="6" width="32" height="52" rx="16" fill="#0e635a"></rect><path d="M40 18h20M40 28h20M40 38h20" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M24 40a26 26 0 0 0 52 0" fill="none" stroke="#efbd58" stroke-width="6" stroke-linecap="round"></path><rect x="47" y="66" width="6" height="16" fill="#d9a35f"></rect><rect x="30" y="82" width="40" height="8" rx="4" fill="#d9a35f"></rect></svg></span></div></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">강사 시연 / 13 · 22</span></header>
+    <h2 class="vd-title">다음 모둠도 <em>크게</em></h2>
+    <div class="vd-drawing"><div class="vd-revision" data-demo-step="2">
+    <div class="vd-window vd-window--app" data-cue="" style="--delay:0ms">
+    <div class="vd-window-bar">채팅<span class="vd-bar-note">강사 시연</span></div>
+    <div class="vd-window-body"><div class="vd-revision-chat">
+    <div class="vd-revision-message vd-revision-message--teacher">
+      <b>선생님</b><p data-type="teacher">지금 발표할 모둠과 다음 모둠을 크게 보여 줘.</p>
+    </div>
+    <div class="vd-revision-message vd-revision-message--solar">
+      <b>AI</b><p data-type="solar">수정한 버전을 v2로 저장했어요. 순서를 뽑아 달라진 점을 확인해 보세요.</p>
+    </div>
+  </div></div>
+  </div>
+    <div class="vd-window vd-window--app" data-cue="" style="--delay:0ms">
+    <div class="vd-window-bar">우리 반 발표 순서<span class="vd-bar-note">실행 예시</span></div>
+    <div class="vd-window-body"><div class="vd-revision-preview">
+    <ol class="vd-demo-order" aria-label="예시로 뽑은 발표 순서"><li data-cue="" style="--delay:0ms" data-explain-motion=""><small>1번째</small><b>3모둠</b></li><li data-cue="" style="--delay:100ms" data-explain-motion=""><small>2번째</small><b>1모둠</b></li><li data-cue="" style="--delay:200ms" data-explain-motion=""><small>3번째</small><b>4모둠</b></li><li data-cue="" style="--delay:300ms" data-explain-motion=""><small>4번째</small><b>2모둠</b></li></ol>
+    <div class="vd-demo-current" data-version="revised">
+      <div><small>지금 발표</small><strong data-demo-now="">1모둠</strong></div>
+      <div><small>다음 발표</small><strong data-demo-next="">4모둠</strong></div>
+    </div>
+    <span class="vd-make-button vd-demo-advance" data-version="revised">다음 발표 →</span>
+  </div></div>
+  </div>
+  </div></div>
+    <p class="vd-caption">‘다음 발표’를 눌러 보세요. 조금 전 준비하던 모둠이 발표할 자리에 옵니다. 처음 뽑은 순서도 그대로입니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 59.0909%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>같은 대화에서 부탁하기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>뽑기는 그대로 두고, 누가 준비해야 할지 잘 보이게 고쳐 봅시다. 같은 채팅에 한 문장을 보냅니다.</p>
+     </li><li data-beat="1" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>지금과 다음 확인하기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>수정한 버전에서 순서를 뽑습니다. 지금 나올 모둠 옆에 다음 모둠도 크게 뜨는지 뒤쪽 자리에서 읽어 보세요.</p>
+     </li><li data-beat="2" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>차례 넘겨 보기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>‘다음 발표’를 눌러 보세요. 조금 전 준비하던 모둠이 발표할 자리에 옵니다. 처음 뽑은 순서도 그대로입니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">3/3단계 · 차례 넘겨 보기</span></article></figure>
+<figure><figcaption>19장 · 동료와 함께 고치기 · 2단계</figcaption><article class="vd-slide vd-slide--cards" data-slide="19" data-docked="" aria-label="19장 동료와 함께 고치기" data-step="1" style="--active-step: 1;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="colleagues" data-phase="1"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-colleagues.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s19" data-stage-art="19" aria-hidden="true">
+    <div class="sa-colleagues sa-cut-img" style="left:12%;top:32%;width:70cqw;" data-explain-motion=""><img class="sa-img " src="public/art/workshop-colleagues.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"></div>
+    <div class="sa-handphone sa-cut" style="left:66%;top:46%;width:11cqw;" data-explain-motion="" data-only="0"><b></b><b></b></div>
+    <span class="sa-chip sa-chip--dark" style="left:0%;top:4%;width:36cqw;" data-only="0">설명 없이 화면만</span>
+    <div class="sa-bubble-note sa-cut" style="left:0%;top:2%;width:40cqw;" data-explain-motion="" data-only="1"><i class="sa-line " style="--i:0" data-explain-motion=""></i><i class="sa-line " style="--i:1" data-explain-motion=""></i></div>
+    <div class="sa-plane" style="left:40%;top:6%;width:9cqw;" data-explain-motion="" data-only="1"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6 46 94 10 70 88 48 62z" fill="#fffaf0" stroke="#c9a464" stroke-width="3" stroke-linejoin="round"></path>
+    <path d="M48 62 94 10 40 54z" fill="#efd9a8"></path><path d="M48 62l-4 22 14-14z" fill="#d5b26c"></path></svg></div>
+    <div class="sa-vflip" style="left:56%;top:0%;width:32cqw;" data-only="2"><b class="sa-vflip-old" data-explain-motion="">v1</b><b class="sa-vflip-new" data-explain-motion="">v2</b></div>
+    <div class="sa-sticker sa-sticker--check" style="left:88%;top:2%;width:10cqw;" data-explain-motion="" data-only="2"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="44" fill="#0e635a"></circle><path d="M29 52l14 14 29-31" fill="none" stroke="#fff8e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">짝 활동 / 19 · 22</span></header>
+    <h2 class="vd-title">옆 선생님께 <em>앱을 건네 보세요</em></h2>
+    <div class="vd-drawing"><div class="vd-scene-focus" data-explain-motion="" data-cue="" style="--delay:65ms">
+    <strong>고칠 점 부탁하기</strong>
+    
+  </div></div>
+    <p class="vd-caption">써 본 소감을 듣고 같은 채팅에 한 가지를 부탁합니다. “한 모둠씩 공개해 줘.”처럼 수업에서 필요한 변화를 적어 보세요.</p>
+    <div class="vd-dock">
+    <span class="vd-timer"><span class="vd-clock" role="timer" aria-label="남은 활동 시간">13:00</span>
+      <button type="button" data-deck-control="" class="vd-timer-toggle" disabled="">시작</button>
+      <button type="button" data-deck-control="" class="vd-timer-reset" disabled="">초기화</button></span>
+    <button type="button" class="vd-practice" data-deck-control="" data-action="practice" disabled="">내 실습 열기</button>
+  </div>
+    <div class="vd-track" aria-hidden="true"><i style="width: 84.8485%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>한 판 맡겨 보기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>사용법은 잠깐 접어 두고 옆 선생님께 화면을 건네 보세요. 첫 발표와 다음 발표가 누구인지 바로 찾으셨나요?</p>
+     </li><li data-beat="1" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>고칠 점 부탁하기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>써 본 소감을 듣고 같은 채팅에 한 가지를 부탁합니다. “한 모둠씩 공개해 줘.”처럼 수업에서 필요한 변화를 적어 보세요.</p>
+     </li><li data-beat="2" data-state="next">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>새 버전 함께 보기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>v2에서 같은 명단으로 다시 뽑습니다. 방금 고쳐 달라고 한 부분을 동료가 알아볼 수 있나요?</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">2/3단계 · 고칠 점 부탁하기</span></article></figure>
+<figure><figcaption>22장 · 배포한 뒤에는? · 3단계</figcaption><article class="vd-slide vd-slide--lifecycle-end" data-slide="22" aria-label="22장 배포한 뒤에는?" data-step="2" style="--active-step: 2;">
+    <div class="vd-canvas">
+    <div class="vd-backdrop" aria-hidden="true">
+    <div class="vd-plate" data-plate="classroom" data-phase="2"><img class="vd-plate-image" alt="" decoding="async" draggable="false" src="public/art/workshop-plate-classroom.webp" data-guarded="1" loading="lazy"></div>
+    <div class="sa sa--s22" data-stage-art="22" aria-hidden="true">
+    <svg class="sa-path " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-in="0">
+    <defs><mask id="scene-22-2-sa22a" maskUnits="userSpaceOnUse"><path d="M26 44 C 30 20, 36 12, 41 12" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M26 44 C 30 20, 36 12, 41 12" class="sa-path-line" mask="url(#scene-22-2-sa22a)"></path>
+  </svg>
+    <svg class="sa-path " viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-in="1">
+    <defs><mask id="scene-22-2-sa22b" maskUnits="userSpaceOnUse"><path d="M61 12 C 68 12, 72 18, 74 26" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M61 12 C 68 12, 72 18, 74 26" class="sa-path-line" mask="url(#scene-22-2-sa22b)"></path>
+  </svg>
+    <svg class="sa-path sa-path--coral" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-only="2">
+    <defs><mask id="scene-22-2-sa22c" maskUnits="userSpaceOnUse"><path d="M76 84 C 62 102, 32 102, 18 84" pathLength="1" class="sa-path-reveal" data-explain-motion=""></path></mask></defs>
+    <path d="M76 84 C 62 102, 32 102, 18 84" class="sa-path-line" mask="url(#scene-22-2-sa22c)"></path>
+  </svg>
+    <div class="sa-sprite sa22-laptop" style="left:0%;top:22%;width:28cqw;" data-explain-motion=""><img class="sa-img " src="public/art/origin-laptop.webp" alt="" decoding="async" loading="lazy" draggable="false" data-guarded="1"><span class="sa-fb"><svg class="sa-svg " viewBox="0 0 100 70" aria-hidden="true" focusable="false"><rect x="18" y="8" width="64" height="44" rx="5" fill="#0e635a"></rect><rect x="23" y="13" width="54" height="34" rx="2" fill="#fffaf0"></rect>
+    <rect x="28" y="19" width="26" height="4" rx="2" fill="#efbd58"></rect><rect x="28" y="27" width="38" height="4" rx="2" fill="#9cc3b8"></rect><rect x="28" y="35" width="20" height="4" rx="2" fill="#ef775b"></rect>
+    <path d="M8 56h84l-6 8H14z" fill="#d9a35f"></path></svg></span></div>
+    <div class="sa22-web sa-cut" style="left:41%;top:0%;width:20cqw;" data-explain-motion=""><span class="sa22-globe" data-explain-motion=""><i></i><i></i></span><span class="sa22-link"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#0e635a" stroke-width="10" stroke-linecap="round"><path d="M44 58a16 16 0 0 0 23 1l14-14a16 16 0 0 0-23-23l-6 6"></path><path d="M56 42a16 16 0 0 0-23-1L19 55a16 16 0 0 0 23 23l6-6"></path></g></svg><b>우리 반 발표 순서</b></span></div>
+    <div class="sa-plane sa22-plane" style="left:46%;top:4%;width:7cqw;" data-explain-motion="" data-only="0"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6 46 94 10 70 88 48 62z" fill="#fffaf0" stroke="#c9a464" stroke-width="3" stroke-linejoin="round"></path>
+    <path d="M48 62 94 10 40 54z" fill="#efd9a8"></path><path d="M48 62l-4 22 14-14z" fill="#d5b26c"></path></svg></div>
+    <span class="sa22-linkfly" style="left:48%;top:26%;width:10cqw;--i:0;--tx:24cqw;--ty:22cqh" data-only="1" data-explain-motion=""><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#0e635a" stroke-width="10" stroke-linecap="round"><path d="M44 58a16 16 0 0 0 23 1l14-14a16 16 0 0 0-23-23l-6 6"></path><path d="M56 42a16 16 0 0 0-23-1L19 55a16 16 0 0 0 23 23l6-6"></path></g></svg></span><span class="sa22-linkfly" style="left:48%;top:26%;width:10cqw;--i:1;--tx:38cqw;--ty:4cqh" data-only="1" data-explain-motion=""><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#0e635a" stroke-width="10" stroke-linecap="round"><path d="M44 58a16 16 0 0 0 23 1l14-14a16 16 0 0 0-23-23l-6 6"></path><path d="M56 42a16 16 0 0 0-23-1L19 55a16 16 0 0 0 23 23l6-6"></path></g></svg></span>
+    <div class="sa22-device sa22-phone sa-cut" style="left:69%;top:24%;width:10cqw;" data-explain-motion=""><div class="sa22-face">
+  <span class="sa22-now"><small>지금</small>3모둠</span>
+  <span class="sa22-next" data-explain-motion=""><small>다음</small>1모둠</span>
+  <b class="sa22-v2" data-only="2" data-explain-motion="">v2</b></div></div>
+    <div class="sa22-device sa22-screen sa-cut" style="left:81%;top:12%;width:19cqw;" data-explain-motion=""><div class="sa22-face">
+  <span class="sa22-now"><small>지금</small>3모둠</span>
+  <span class="sa22-next" data-explain-motion=""><small>다음</small>1모둠</span>
+  <b class="sa22-v2" data-only="2" data-explain-motion="">v2</b></div></div>
+    <span class="sa-chip sa-chip--gold sa22-bigger" style="left:84%;top:58%;width:14cqw;" data-explain-motion="" data-only="2">글자 크게</span>
+    <div class="sa22-note sa-cut" style="left:8%;top:0%;width:24cqw;" data-explain-motion="" data-only="2"><b>교실 뒤에서</b>다음 모둠이 잘 안 보여요</div>
+    <div class="sa-pencil sa22-pencil" style="left:17%;top:34%;width:8cqw;" data-explain-motion="" data-only="2"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(-35 50 50)"><rect x="12" y="40" width="64" height="20" rx="3" fill="#efbd58"></rect>
+    <rect x="12" y="40" width="14" height="20" fill="#ef775b"></rect><rect x="24" y="40" width="5" height="20" fill="#c9bb98"></rect>
+    <path d="M76 40l18 10-18 10z" fill="#f2d7a8"></path><path d="M88 46l6 4-6 4z" fill="#33433d"></path></g></svg></div>
+    <div class="sa-plane sa22-plane sa22-plane--again" style="left:46%;top:4%;width:7cqw;" data-explain-motion="" data-only="2"><svg class="sa-svg " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M6 46 94 10 70 88 48 62z" fill="#fffaf0" stroke="#c9a464" stroke-width="3" stroke-linejoin="round"></path>
+    <path d="M48 62 94 10 40 54z" fill="#efd9a8"></path><path d="M48 62l-4 22 14-14z" fill="#d5b26c"></path></svg></div>
+    <span class="sa22-label" data-for="0" style="left:2%;top:86%;width:22cqw;"><em>1</em>배포<small>지금</small></span>
+    <span class="sa22-label" data-for="1" style="left:64%;top:86%;width:34cqw;"><em>2</em>다른 기기에서 열기<small>지금</small></span>
+    <span class="sa22-label" data-for="2" style="left:31%;top:86%;width:32cqw;"><em>3</em>피드백 → 다시 배포<small>지금</small></span></div>
+  </div>
+    <header class="vd-head"><span><b>ALLUSER</b>&nbsp; 내 수업에 필요한 작은 도구 만들기</span><span class="vd-position">배포와 사후 관리 / 22 · 22</span></header>
+    <h2 class="vd-title">교실에 <em>배포한 뒤에는?</em></h2>
+    <div class="vd-drawing"></div>
+    <p class="vd-caption">“맨 뒷자리에서는 다음 모둠이 잘 안 보여요.” 글자를 키우고 교실 뒤에서 읽어 본 뒤, 고친 버전을 같은 주소에 올립니다.</p>
+    
+    <div class="vd-track" aria-hidden="true"><i style="width: 100%;"></i></div></div>
+    <ol class="vd-outline" aria-label="이 장의 설명 순서"><li data-beat="0" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">1</span>
+       <strong>학교 서버에 올리기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>완성한 앱을 학교 서버에 올려 동료도 주소로 열 수 있게 합니다. 이 일을 배포라고 합니다.</p>
+     </li><li data-beat="1" data-state="done">
+       <div class="vd-outline-heading"><span class="vd-step-number">2</span>
+       <strong>다른 기기에서 열어 보기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>동료에게 주소를 건네고 휴대전화로 한 번 뽑아 달라고 해 보세요. 네 모둠의 이름이 작은 화면에서도 잘 보이나요?</p>
+     </li><li data-beat="2" data-state="current" aria-current="step">
+       <div class="vd-outline-heading"><span class="vd-step-number">3</span>
+       <strong>수업에서 듣고 다시 배포하기</strong><small class="vd-now" aria-hidden="true">현재</small></div>
+       <p>“맨 뒷자리에서는 다음 모둠이 잘 안 보여요.” 글자를 키우고 교실 뒤에서 읽어 본 뒤, 고친 버전을 같은 주소에 올립니다.</p>
+     </li></ol>
+    <span class="vd-step-announcement" role="status">3/3단계 · 수업에서 듣고 다시 배포하기</span></article></figure></main></body></html>

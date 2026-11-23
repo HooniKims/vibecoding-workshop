@@ -1,0 +1,1236 @@
+/* 교사 바이브코딩 연수 · 내 실습(참가자) 미술 테마.
+   표지(entry-theme.css)와 강의 슬라이드(deck.css), 학교 에이전트 강의 foundation-art.css 문법을 따른다.
+   - 빈 시작 화면(데스크톱): 왼쪽 넉넉한 제목·예시·입력, 오른쪽 절반 크림 바탕 위 큰 교실·학생 그림
+   - 빈 시작 화면(모바일): 144–184px 교실·학생 그림 띠 + 키보드·보내기 가리지 않는 레이아웃
+   - 상단: dark/blue 관리자 바 대신 크림·청록·종이 톤 + topbar·실습 헤더 중복 해소
+   - 대화·실행 중: 말풍선과 실행 앱 종이 시트에 집중 */
+
+section.chat-practice {
+  --pt-cream: #f7f1e5;
+  --pt-cream-soft: #efe7d6;
+  --pt-paper: #fffaf0;
+  --pt-desk: #fff9e9;
+  --pt-sheet: #fffdf4;
+  --pt-ink: #172f2e;
+  --pt-ink-soft: #3d5a50;
+  --pt-green: #15584d;
+  --pt-green-deep: #0b332d;
+  --pt-toolbar: #164b40;
+  --pt-sage: #e5ead9;
+  --pt-sage-frame: #e2e8de;
+  --pt-sage-line: #476c60;
+  --pt-wood: #986943;
+  --pt-wood-shadow: #a6896740;
+  --pt-paper-border: #c9bcaa;
+  --pt-gold: #f2be4e;
+  --pt-note: #f9e8bb;
+  --pt-coral: #a2452f;
+  --pt-coral-bg: #fdf0ec;
+  --pt-coral-border: #cf7a5f;
+
+  position: relative;
+  isolation: isolate;
+  background: var(--pt-cream);
+  color: var(--pt-ink);
+  font-family: Paper, PaperFull, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* ── 상단 통합 헤더: dark/blue 관리자 화면 제거 + 크림·청록·종이 톤 ── */
+.app-shell:has(.chat-practice:not(.is-hidden)) {
+  background: var(--pt-cream);
+  color: var(--pt-ink);
+  font-family: Paper, PaperFull, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar {
+  background: #f7f1e5;
+  border-bottom: 1px solid #dfd3ba;
+  color: #172f2e;
+  padding: 6px clamp(14px, 3vw, 28px);
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar-inner {
+  max-width: 1440px;
+  gap: 8px 14px;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar-brand {
+  color: #172f2e;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar-brand small {
+  color: #4b645e;
+  font-weight: 600;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .badge-code {
+  background: #fff9ed;
+  border: 1px solid #cfc4ab;
+  color: #203732;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .badge-open {
+  background: #e5ead9;
+  border: 1px solid #9cb098;
+  color: #15584d;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .badge-closed {
+  background: #fdf0ec;
+  border: 1px solid #cf7a5f;
+  color: #8c2d19;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .host-slide-pill {
+  color: #3d5a50;
+  font-weight: 700;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar-tabs {
+  background: #eae0c9;
+  border: 1px solid #cbbda0;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .tab-btn {
+  color: #3d5a50;
+  border-radius: 6px;
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .tab-btn:hover:not(.is-active) {
+  color: #172f2e;
+  background: rgba(255, 250, 240, 0.55);
+}
+
+.app-shell:has(.chat-practice:not(.is-hidden)) .tab-btn.is-active {
+  background: #15584d;
+  color: #fff8e5;
+}
+
+/* 중복 해소: 타이머·‘강사 화면 따라가기’는 실습 헤더(.chat-topbar)의 것만 남긴다. */
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .badge-timer,
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .btn-primary,
+.app-shell:has(.chat-practice:not(.is-hidden)) .topbar .btn-ghost-dark {
+  display: none;
+}
+
+/* ── 실습 헤더(.chat-topbar): 두 번째 무거운 바 없이 가벼운 종이 액션 줄 ── */
+.chat-practice .chat-topbar {
+  position: relative;
+  z-index: 3;
+  padding: 8px clamp(16px, 3.5vw, 36px) 4px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+/* 왼쪽 제목 ‘내 실습’은 위 탭과 겹치므로 숨기고 채팅 제목만 표기한다. */
+.chat-practice .chat-topbar-title h2 {
+  display: none;
+}
+
+.chat-practice .chat-topbar-title p {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pt-green);
+  padding: 3px 10px;
+  border: 1px solid #a6baa1;
+  border-radius: 999px;
+  background: var(--pt-sage);
+}
+
+.chat-practice .chat-topbar .badge-timer {
+  background: var(--pt-note);
+  border: 1.5px solid #b99b56;
+  color: #3a3115;
+}
+
+.chat-practice .chat-room-banner,
+.chat-practice .chat-alert {
+  position: relative;
+  z-index: 3;
+  border-radius: 0;
+}
+
+/* ── 공통 종이·먹선 버튼 ─────────────────────────────────── */
+.chat-practice .btn {
+  border-radius: 8px;
+  font-weight: 800;
+  transition: transform 0.08s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.chat-practice .btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+}
+
+.chat-practice .btn-primary,
+.chat-practice .btn-teal {
+  background: var(--pt-green);
+  border: 1.5px solid var(--pt-green-deep);
+  color: #fff8e5;
+  box-shadow: 0 3px 0 var(--pt-green-deep);
+}
+
+.chat-practice .btn-primary:hover:not(:disabled),
+.chat-practice .btn-teal:hover:not(:disabled) {
+  background: #104940;
+}
+
+.chat-practice .btn-primary:active:not(:disabled),
+.chat-practice .btn-teal:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--pt-green-deep);
+}
+
+.chat-practice .btn-secondary {
+  background: var(--pt-paper);
+  border: 1.5px solid var(--pt-sage-line);
+  color: #183c34;
+  box-shadow: 0 2.5px 0 var(--pt-sage-line);
+}
+
+.chat-practice .btn-secondary:hover:not(:disabled) {
+  background: var(--pt-sage);
+}
+
+.chat-practice .btn-secondary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--pt-sage-line);
+}
+
+.chat-practice .btn-warn {
+  background: var(--pt-note);
+  border: 1.5px solid #986943;
+  color: #3a3115;
+  box-shadow: 0 2.5px 0 #986943;
+}
+
+.chat-practice .btn-warn-active {
+  background: #d97706;
+  border: 1.5px solid #7c3f04;
+  color: #fffaf0;
+  box-shadow: 0 2.5px 0 #7c3f04;
+}
+
+.chat-practice .btn-sm {
+  min-height: 32px;
+  padding: 5px 11px;
+}
+
+.chat-practice .btn-link {
+  color: var(--pt-green);
+}
+
+/* ── 빈 시작 화면(데스크톱): 레퍼런스 표지형 2열(왼쪽 제목/예시/입력 + 오른쪽 큰 그림) ── */
+.chat-practice .chat-layout {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  gap: 18px;
+  padding: 10px clamp(16px, 3vw, 32px) 18px;
+}
+
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) {
+  max-width: none;
+  grid-template-columns: minmax(420px, 46%) minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: center;
+  padding: 4px clamp(24px, 4.8vw, 76px) clamp(22px, 4vh, 42px);
+  gap: 0;
+}
+
+/* 오른쪽 절반(56%): 교실 원화 배경판이 종이 바탕(#f7f1e5)으로 부드럽게 녹아든다. */
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open]))::before {
+  content: "";
+  position: absolute;
+  top: -54px;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  background: url("./art/workshop-plate-classroom.webp") 76% center / cover no-repeat;
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #0004 16%, #000c 34%, #000 50%);
+}
+
+/* 오른쪽 절반(폭 40~50%): 두 학생·책상 원화를 종이 바탕 위 바닥에 크게 세운다. */
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open]))::after {
+  content: "";
+  position: absolute;
+  right: clamp(14px, 2.8vw, 48px);
+  bottom: 0;
+  width: clamp(380px, 44vw, 640px);
+  height: min(76vh, 43vw);
+  background: url("./art/workshop-classroom.webp") right bottom / contain no-repeat;
+  filter: drop-shadow(0 10px 18px rgba(23, 47, 46, 0.14));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) .chat-pane {
+  position: relative;
+  z-index: 2;
+  align-items: flex-start;
+  justify-content: center;
+  justify-content: safe center;
+  max-width: 600px;
+}
+
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) .chat-scroll {
+  width: 100%;
+  padding: 0 0 14px;
+}
+
+.chat-practice .chat-empty {
+  max-width: 600px;
+  margin: 0;
+  text-align: left;
+  padding: 0;
+}
+
+.chat-practice .chat-empty-title {
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.12;
+  color: var(--pt-ink);
+  margin: 0 0 12px;
+}
+
+.chat-practice .chat-empty-sub {
+  margin: 0 0 18px;
+  max-width: 490px;
+  font-size: clamp(14px, 1.12vw, 16.5px);
+  line-height: 1.55;
+  color: var(--pt-ink-soft);
+}
+
+.chat-practice .chat-chips {
+  justify-content: flex-start;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.chat-practice .chat-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pt-sage-line);
+  background: var(--pt-paper);
+  color: #183c34;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--pt-sage-line);
+  transition: transform 0.08s ease, background-color 0.14s ease, box-shadow 0.08s ease;
+}
+
+.chat-practice .chat-chip:hover:not(:disabled) {
+  background: var(--pt-note);
+  border-color: var(--pt-green);
+  color: var(--pt-green);
+}
+
+.chat-practice .chat-chip:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--pt-sage-line);
+}
+
+.chat-practice .chat-empty .btn-link {
+  padding-left: 2px;
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) form.chat-composer {
+  margin: 0;
+  max-width: 600px;
+}
+
+/* 데스크톱에서 입력을 시작하면 배경만 차분히 물려 입력 글자에 집중하게 한다. */
+.chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])):has(.chat-input:not(:placeholder-shown))::before {
+  opacity: 0.72;
+}
+
+/* ── 대화·실행 중: 말풍선과 실행 앱 종이 시트에 집중 ──────────── */
+.chat-practice .chat-layout[data-state="active"],
+.chat-practice .chat-layout[data-state="empty"]:has(.run-editor[open]) {
+  grid-template-columns: minmax(0, 1.08fr) minmax(350px, 1fr);
+}
+
+.chat-practice .chat-layout[data-state="active"] .chat-pane {
+  background: var(--pt-desk);
+  border: 1.5px solid #bfa784;
+  border-bottom: 4.5px solid var(--pt-wood);
+  border-radius: 14px;
+  box-shadow: 4px 6px 0 var(--pt-wood-shadow);
+  padding: 12px 14px 12px;
+}
+
+.chat-practice .chat-scroll {
+  padding: 6px 6px 14px;
+}
+
+.chat-practice .chat-log {
+  gap: 14px;
+}
+
+.chat-practice .chat-msg {
+  max-width: 90%;
+}
+
+.chat-practice .chat-bubble {
+  padding: 12px 15px;
+  border-radius: 10px;
+}
+
+/* 교사 말풍선: fm-message-teacher */
+.chat-practice .chat-msg--user .chat-bubble {
+  background: var(--pt-green);
+  color: #fff8e5;
+  border: 1.5px solid var(--pt-green-deep);
+  border-bottom-right-radius: 3px;
+  box-shadow: 2.5px 3.5px 0 rgba(11, 51, 45, 0.24);
+}
+
+.chat-practice .chat-msg--user .chat-meta {
+  color: #cbe3db;
+}
+
+/* AI 말풍선: fm-message-ai */
+.chat-practice .chat-msg--assistant .chat-bubble {
+  background: var(--pt-sage);
+  color: #244d42;
+  border: 1.5px solid #9cb098;
+  border-bottom-left-radius: 3px;
+  box-shadow: 2.5px 3.5px 0 rgba(111, 116, 105, 0.2);
+}
+
+.chat-practice .chat-role {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #164b40;
+}
+
+/* 대화창 안 버전 안내: 무거운 대시보드 카드 대신 작은 종이 쪽지 */
+.chat-practice .chat-app-card {
+  margin-top: 4px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--pt-sheet);
+  border: 1.5px solid var(--pt-paper-border);
+  border-left: 4px solid var(--pt-sage-line);
+  box-shadow: 2px 3px 0 rgba(111, 116, 105, 0.16);
+  gap: 5px;
+}
+
+.chat-practice .chat-app-card.is-selected {
+  background: #fff9eb;
+  border-color: var(--pt-green);
+  border-left: 4px solid var(--pt-green);
+  box-shadow: 2px 3px 0 rgba(21, 88, 77, 0.22);
+}
+
+.chat-practice .chat-app-title {
+  font-size: 14.5px;
+  color: var(--pt-ink);
+}
+
+.chat-practice .chat-app-meta {
+  font-size: 12px;
+  color: var(--pt-ink-soft);
+}
+
+/* 대기·오류 말풍선 */
+.chat-practice .chat-typing {
+  background: var(--pt-sage);
+  color: #244d42;
+  border: 1.5px solid #9cb098;
+  box-shadow: 2px 3px 0 rgba(111, 116, 105, 0.18);
+}
+
+.chat-practice .chat-dot {
+  background: var(--pt-green);
+}
+
+.chat-practice .chat-msg--error .chat-bubble {
+  background: var(--pt-coral-bg);
+  color: #7d2916;
+  border: 1.5px solid var(--pt-coral-border);
+  box-shadow: 2.5px 3.5px 0 rgba(162, 69, 47, 0.18);
+}
+
+/* ── 입력 컴포저: 종이 메모장 + 먹선 + 입체 테두리 ─────────── */
+.chat-practice form.chat-composer {
+  background: var(--pt-sheet);
+  border: 2px solid var(--pt-sage-line);
+  border-bottom: 4.5px solid var(--pt-sage-line);
+  border-radius: 12px;
+  box-shadow: 3px 5px 0 rgba(40, 72, 61, 0.14);
+  padding: 10px 12px 9px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.chat-practice form.chat-composer:focus-within {
+  border-color: var(--pt-green);
+  border-bottom-color: var(--pt-green-deep);
+  box-shadow: 3px 5px 0 rgba(21, 88, 77, 0.22);
+}
+
+.chat-practice .chat-composer-target {
+  background: var(--pt-note);
+  border: 1px solid #d4bc79;
+  color: #463a18;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.chat-practice .chat-target-label {
+  color: #3a3115;
+}
+
+.chat-practice textarea.chat-input {
+  color: var(--pt-ink);
+  font-size: 15.5px;
+  line-height: 1.55;
+  min-height: 40px;
+}
+
+.chat-practice .chat-composer-hint {
+  color: var(--pt-ink-soft);
+}
+
+/* ── 오른쪽 실행 창: fm-print-window + fm-print-toolbar + fm-sheet ─ */
+.chat-practice aside.run-pane {
+  padding: 0;
+  background: var(--pt-sage-frame);
+  border: 2px solid var(--pt-sage-line);
+  border-radius: 12px;
+  box-shadow: 4px 6px 0 rgba(40, 72, 61, 0.22);
+  gap: 0;
+}
+
+.chat-practice .run-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px 16px;
+  background: var(--pt-toolbar);
+  color: #fff9e9;
+  border-bottom: 2px solid #0e352e;
+}
+
+.chat-practice .run-title {
+  color: #fff9e9;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+}
+
+.chat-practice .run-head .badge {
+  background: rgba(255, 249, 233, 0.16);
+  color: #d1e8d7;
+  border: 1px solid rgba(209, 232, 215, 0.35);
+}
+
+/* 버전 탭 띠 */
+.chat-practice .version-list {
+  padding: 8px 16px;
+  background: #d7e0d2;
+  border-bottom: 1.5px solid #b3c2ae;
+  gap: 7px;
+}
+
+.chat-practice .version-pill {
+  background: var(--pt-paper);
+  border: 1.5px solid #8a9e85;
+  border-radius: 7px;
+  color: var(--pt-ink);
+  box-shadow: 0 2px 0 #8a9e85;
+}
+
+.chat-practice .version-pill.is-selected {
+  background: var(--pt-green);
+  border-color: var(--pt-green-deep);
+  color: #fff8e5;
+  box-shadow: 0 2px 0 var(--pt-green-deep);
+}
+
+/* 종이 문서(fm-sheet) 작업면 */
+.chat-practice .run-preview {
+  padding: 16px 18px 18px;
+}
+
+.chat-practice .mini-app {
+  background: var(--pt-sheet);
+  color: #263a33;
+  border: 1.5px solid var(--pt-paper-border);
+  border-radius: 6px;
+  padding: 20px 20px 22px;
+  box-shadow: 3px 5px 0 rgba(111, 116, 105, 0.22);
+  gap: 14px;
+}
+
+.chat-practice .mini-app-empty {
+  background: var(--pt-sheet);
+  border: 1.5px dashed #8a9e85;
+  border-radius: 8px;
+  color: var(--pt-ink-soft);
+  padding: 30px 18px;
+  box-shadow: 3px 4px 0 rgba(111, 116, 105, 0.14);
+}
+
+.chat-practice .mini-app-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--pt-ink);
+}
+
+/* 실습 실행과 강사 검토에서 같은 준비물 그림을 보여 준다. */
+.mini-trip-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(38%, 152px);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7efda;
+  color: #243e37;
+}
+.mini-trip-heading { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.mini-trip-art {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+}
+.mini-trip-art::before {
+  content: "";
+  position: absolute;
+  inset: 15% 6% 10% 12%;
+  border-radius: 50%;
+  background: #e5d3a8;
+  transform: rotate(-10deg);
+}
+.mini-trip-art img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(1px 2px 1px #50351638);
+}
+.mini-trip-bag { right: 2%; bottom: 2%; width: 70%; height: 95%; }
+.mini-trip-sun-kit { left: 1%; bottom: 6%; width: 64%; height: 63%; }
+.mini-trip-umbrella { left: 0; top: 2%; width: 65%; height: 85%; }
+.mini-trip-socks { left: 20%; bottom: 1%; width: 37%; height: 42%; --pack-delay: 120ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .mini-trip-art img:not(.mini-trip-bag) {
+    animation: trip-pack-item 510ms var(--pack-delay, 0ms) cubic-bezier(.2,.8,.25,1) backwards;
+  }
+}
+@keyframes trip-pack-item {
+  from { transform: translate(-14%, -15%) rotate(-9deg) scale(.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.chat-practice .mini-app-intro {
+  color: #465d55;
+}
+
+.chat-practice .mini-app-question {
+  background: var(--pt-cream);
+  border-left: 4px solid var(--pt-green);
+  border-radius: 4px;
+  color: var(--pt-ink);
+  padding: 12px 14px;
+}
+
+/* 학생이 누르는 버튼: deck.css .vd-choice와 같은 입체 먹선 버튼 */
+.chat-practice .mini-option-btn {
+  background: var(--pt-paper);
+  border: 1.5px solid var(--pt-sage-line);
+  border-radius: 8px;
+  color: #183c34;
+  box-shadow: 0 3px 0 var(--pt-sage-line);
+  padding: 11px 14px;
+  transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.08s ease;
+}
+
+.chat-practice .mini-option-btn:hover {
+  background: var(--pt-sage);
+  border-color: var(--pt-green);
+}
+
+.chat-practice .mini-option-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--pt-sage-line);
+}
+
+.chat-practice .mini-option-btn.is-selected {
+  background: var(--pt-green);
+  border-color: var(--pt-green-deep);
+  color: #fff8e5;
+  box-shadow: 0 3px 0 var(--pt-green-deep);
+}
+
+.chat-practice .mini-option-index {
+  background: var(--pt-cream);
+  border-color: #9bb0a4;
+  color: var(--pt-ink);
+}
+
+.chat-practice .mini-option-btn.is-selected .mini-option-index {
+  background: var(--pt-gold);
+  border-color: var(--pt-gold);
+  color: var(--pt-ink);
+}
+
+/* 선택 뒤 나오는 안내 상자: deck.css .vd-feedback */
+.chat-practice .mini-feedback-box {
+  background: var(--pt-sage);
+  border: none;
+  border-left: 4.5px solid #1d7868;
+  border-radius: 6px;
+  color: #244d42;
+  font-weight: 700;
+  padding: 13px 14px;
+  box-shadow: 2px 3px 0 rgba(111, 116, 105, 0.16);
+}
+
+/* ── 직접 고치기(연습용): 종이 문서 아래 접힌 메모지 ─────────── */
+.chat-practice details.run-editor {
+  margin: 0 18px 18px;
+  padding: 11px 14px;
+  border-top: none;
+  border: 1.5px solid var(--pt-paper-border);
+  border-radius: 8px;
+  background: #fff9eb;
+  box-shadow: 2px 3px 0 rgba(179, 161, 131, 0.22);
+}
+
+.chat-practice details.run-editor summary {
+  color: #3b4f47;
+}
+
+.chat-practice .editor-option-row {
+  background: var(--pt-sheet);
+  border: 1.5px solid var(--pt-paper-border);
+}
+
+.chat-practice .run-pane .input,
+.chat-practice .run-pane .textarea {
+  background: #ffffff;
+  border: 1.5px solid #b5aa95;
+  color: var(--pt-ink);
+}
+
+.chat-practice .run-pane .input:focus,
+.chat-practice .run-pane .textarea:focus {
+  border-color: var(--pt-green);
+}
+
+/* ── 모바일 두 탭(대화 / 앱 실행) ───────────────────────────── */
+.chat-practice .chat-mobile-tabs {
+  background: var(--pt-cream);
+  border-bottom: 1px solid #dfd3ba;
+}
+
+.chat-practice .chat-mobile-tab {
+  background: var(--pt-paper);
+  border: 1.5px solid var(--pt-sage-line);
+  color: var(--pt-ink-soft);
+  box-shadow: 0 2px 0 var(--pt-sage-line);
+}
+
+.chat-practice .chat-mobile-tab.is-active {
+  background: var(--pt-green);
+  border-color: var(--pt-green-deep);
+  color: #fff8e5;
+  box-shadow: 0 2px 0 var(--pt-green-deep);
+}
+
+/* ── 휴대폰 · 좁은 화면(<= 960px): 144~184px 교실 삽화 + 키보드·보내기 보존 ─ */
+@media (max-width: 960px) {
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar {
+    padding: 5px 10px;
+  }
+
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar-inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* 모바일에서 상단 제목·중복 상태 줄을 덜어 1줄 크림 헤더로 압축한다. */
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar-brand,
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar-group:first-child .badge-open,
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar-group:first-child .badge-code {
+    display: none;
+  }
+
+  .app-shell:has(.chat-practice:not(.is-hidden)) .topbar .host-slide-pill {
+    font-size: 12px;
+  }
+
+  .app-shell:has(.chat-practice:not(.is-hidden)) .tab-btn {
+    min-height: 28px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .chat-practice .chat-topbar {
+    padding: 5px 12px;
+    background: var(--pt-paper);
+    border-bottom: 1px solid #dfd3ba;
+  }
+
+  .chat-practice .chat-topbar .btn-sm {
+    min-height: 29px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .chat-practice .chat-mobile-tabs {
+    padding: 6px 10px;
+  }
+
+  .chat-practice .chat-mobile-tab {
+    min-height: 33px;
+    font-size: 13px;
+  }
+
+  .chat-practice .chat-layout,
+  .chat-practice .chat-layout[data-state="empty"],
+  .chat-practice .chat-layout[data-state="active"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    padding: 8px 10px 10px;
+    gap: 8px;
+  }
+
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+  }
+
+  /* 모바일에서는 데스크톱 2열 배경판을 끄고 상단 띠 그림을 쓴다. */
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open]))::before,
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open]))::after {
+    display: none;
+  }
+
+  /* 컴포저와 보내기 버튼은 아래에 고정하고, 위 영역만 스크롤되게 둔다. */
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) .chat-pane {
+    max-width: none;
+    height: 100%;
+    align-items: stretch;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) .chat-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 0 8px;
+  }
+
+  .chat-practice .chat-empty {
+    max-width: none;
+    text-align: center;
+    padding: 0 12px 6px;
+  }
+
+  /* entry-small.jpg처럼 교실 배경 + 학생 두 명이 상단 144~184px 높이에 꽉 차고 부드럽게 녹는다. */
+  .chat-practice .chat-empty::before {
+    content: "";
+    display: block;
+    width: calc(100% + 24px);
+    height: clamp(150px, 22vh, 188px);
+    margin: 0 -12px 8px;
+    background:
+      url("./art/workshop-classroom.webp") center 95% / auto 92% no-repeat,
+      url("./art/workshop-plate-classroom.webp") 72% 45% / cover no-repeat;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    pointer-events: none;
+    transition: height 0.2s ease, margin 0.2s ease, opacity 0.18s ease;
+  }
+
+  .chat-practice .chat-empty-title {
+    font-size: clamp(22px, 6vw, 27px);
+    margin-bottom: 6px;
+  }
+
+  .chat-practice .chat-empty-sub {
+    margin: 0 auto 12px;
+    font-size: 13px;
+  }
+
+  .chat-practice .chat-chips {
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+
+  .chat-practice .chat-chip {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    min-height: 32px;
+  }
+
+  .chat-practice .chat-layout[data-state="empty"]:not(:has(.run-editor[open])) form.chat-composer {
+    margin: 4px 10px 10px;
+    width: auto;
+    max-width: none;
+    flex-shrink: 0;
+  }
+
+  /* 주의: 탭 전환 직후 자동 focus만으로는 그림을 숨기지 않고, 글자 입력 시작 시 접는다. */
+  .chat-practice .chat-layout[data-state="empty"]:has(.chat-input:not(:placeholder-shown)) .chat-empty::before {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .chat-practice .chat-layout[data-state="active"] .chat-pane {
+    padding: 8px 10px 10px;
+    border-bottom-width: 4px;
+    box-shadow: 2px 4px 0 var(--pt-wood-shadow);
+  }
+
+  .chat-practice aside.run-pane {
+    box-shadow: 2px 4px 0 rgba(40, 72, 61, 0.2);
+  }
+
+  .chat-practice .run-preview {
+    padding: 12px;
+  }
+
+  .chat-practice details.run-editor {
+    margin: 0 12px 14px;
+  }
+
+  .chat-practice textarea.chat-input,
+  .chat-practice .input,
+  .chat-practice .textarea {
+    font-size: 16px;
+    min-height: 36px;
+  }
+}
+
+/* 모바일에서 실제 가상 키보드가 올라와 화면 높이가 줄면 삽화를 접어 입력·보내기 버튼을 보존한다. */
+@media (max-width: 960px) and (max-height: 580px) {
+  .chat-practice .chat-empty::before {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .chat-practice .chat-empty-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .chat-practice .mini-app {
+    padding: 16px 14px 18px;
+  }
+
+  .chat-practice .chat-composer-target {
+    padding: 3px 7px;
+    font-size: 11.5px;
+  }
+
+  .chat-practice form.chat-composer {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+}
+
+/* ── 축소 동작 보존 ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .chat-practice *,
+  .chat-practice *::before,
+  .chat-practice *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .chat-practice .btn:active:not(:disabled),
+  .chat-practice .chat-chip:active:not(:disabled),
+  .chat-practice .mini-option-btn:active {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .chat-practice .chat-layout[data-state="empty"][data-mobile="run"] .run-pane {
+    display: flex;
+    align-self: stretch;
+  }
+  .chat-practice .chat-layout[data-state="empty"][data-mobile="run"] .chat-pane { display: none; }
+}
+
+/* 학생 실습과 강사 검토에 쓰는 발표 순서 뽑기 */
+.roulette-app .roulette-head { display: flex; align-items: center; gap: 16px; margin-block: 3px; }
+.roulette-head-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.roulette-head .mini-app-title { color: #164d44; }
+.roulette-head .mini-app-intro { margin-top: 6px; }
+.roulette-app .roulette-marble { width: clamp(54px, 7vw, 92px); height: 74px; flex: none; object-fit: contain; }
+.roulette-field { display: grid; gap: 6px; min-width: 0; }
+.roulette-roster { resize: vertical; width: 100%; min-height: 88px; line-height: 1.45; }
+.roulette-error { margin: 0; color: #962e23; font-size: 14px; }
+.roulette-error:empty, .roulette-results[hidden], .roulette-next[hidden] { display: none; }
+.roulette-results { color: #24433a; min-width: 0; }
+.roulette-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.roulette-entry { padding: 7px 4px; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid #d8dfd4; }
+.roulette-entry[aria-current] { color: #0e5a50; background: #e6f1e8; }
+.roulette-entry strong, .roulette-turn strong { overflow-wrap: anywhere; }
+.roulette-number { flex: none; min-width: 1.75em; text-align: center; font-variant-numeric: tabular-nums; color: #4b6258; }
+.roulette-turns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr)); gap: 8px; margin: 0 0 10px; }
+.roulette-turn { padding: 11px; background: #145c51; color: #fff9eb; border-radius: 5px; }
+.roulette-turn--next { background: #f6e5ba; color: #413c29; }
+.roulette-turn span, .roulette-turn strong { display: block; }
+.roulette-turn span, .roulette-count { font-size: 13px; }
+.roulette-turn strong { margin-top: 4px; font-size: clamp(17px, 2.5vw, 24px); }
+.roulette-count { margin: 0 0 6px; color: #536257; }
+.roulette-editor-check { display: flex; align-items: center; gap: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  .roulette-entry, .roulette-turn { animation: roulette-place .32s ease-out both; }
+  @keyframes roulette-place {
+    from { translate: 0 5px; opacity: .16; }
+    to { translate: 0 0; opacity: 1; }
+  }
+}
+
+/* ── 템플릿 카드: 분류별로 묶고, 고르면 프롬프트 전체가 입력창에 펼쳐진다 ── */
+.chat-practice .template-picker {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.chat-practice .template-group-title {
+  margin: 0 0 5px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--pt-green);
+}
+.chat-practice .template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr));
+  gap: 8px;
+}
+.chat-practice .template-card {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 11px;
+  background: var(--pt-paper);
+  border: 1.5px solid var(--pt-sage-line);
+  border-radius: 9px;
+  box-shadow: 0 3px 0 var(--pt-sage-line);
+  color: var(--pt-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+.chat-practice .template-card strong { font-size: 15px; letter-spacing: -0.02em; }
+.chat-practice .template-card span { font-size: 12.5px; line-height: 1.4; color: var(--pt-ink-soft); }
+.chat-practice .template-card:hover { background: var(--pt-sage); }
+.chat-practice .template-card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--pt-sage-line); }
+.chat-practice .template-card:focus-visible { outline: 3px solid var(--pt-gold); outline-offset: 2px; }
+.chat-practice .template-blank { justify-self: start; }
+
+.template-dialog {
+  width: min(760px, 94vw);
+  max-height: 86svh;
+  overflow-y: auto;
+  padding: clamp(14px, 3vw, 28px);
+  color: #172f2e;
+  background: #fffaf0;
+  border: 2px solid #476c60;
+  border-radius: 12px;
+  box-shadow: 5px 6px 0 #183c3480;
+}
+.template-dialog::backdrop { background: #102e2d80; }
+.template-dialog .card-head { margin-bottom: 8px; }
+
+/* 같은 채팅에 이어서 부탁해 볼 말 */
+.chat-practice .chat-suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 2px;
+}
+.chat-practice .chat-suggestion.is-hidden { display: none; }
+.chat-practice .chat-suggestion-label { font-size: 12.5px; font-weight: 800; color: var(--pt-green); }
+.chat-practice .chat-suggestion-btn {
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  padding: 5px 10px;
+  border: 1.5px dashed var(--pt-green);
+  border-radius: 8px;
+  background: #eef5ee;
+  color: var(--pt-green-deep);
+  cursor: pointer;
+}
+.chat-practice .chat-suggestion-btn:hover { background: var(--pt-sage); }
+.chat-practice .chat-composer-target .btn-link.is-hidden { display: none; }
+.chat-practice .chat-examples-btn { margin-left: auto; }
+
+/* ── 실행 화면 · 코드 보기 탭 ── */
+.chat-practice .run-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px 0;
+}
+.chat-practice .run-tab {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border: 1.5px solid var(--pt-sage-line);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #d7e0d2;
+  color: var(--pt-ink-soft);
+  cursor: pointer;
+}
+.chat-practice .run-tab.is-active { background: var(--pt-sheet); color: var(--pt-ink); }
+.chat-practice .run-tab:disabled { opacity: 0.55; cursor: default; }
+.chat-practice .run-reload { margin-left: auto; font-size: 13px; }
+.chat-practice .run-tabs + .run-preview { padding-top: 0; }
+
+.chat-practice .app-sheet {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: var(--pt-sheet);
+  border: 1.5px solid var(--pt-paper-border);
+  border-radius: 0 6px 6px 6px;
+  box-shadow: 3px 5px 0 rgba(111, 116, 105, 0.22);
+}
+.chat-practice .app-sheet .badge { justify-self: start; }
+.app-frame {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 62vh, 760px);
+  border: 1px solid #c9bcaa;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.chat-practice .code-view {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: var(--pt-sheet);
+  border: 1.5px solid var(--pt-paper-border);
+  border-radius: 0 6px 6px 6px;
+}
+.chat-practice .code-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chat-practice .code-tabs .btn { margin-left: auto; }
+.chat-practice .code-tab {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1.5px solid #8a9e85;
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  cursor: pointer;
+}
+.chat-practice .code-tab.is-active { background: var(--pt-green); border-color: var(--pt-green-deep); color: #fff8e5; }
+.chat-practice .code-block {
+  margin: 0;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 12px 14px;
+  background: #1d2b28;
+  color: #e9f1e6;
+  border-radius: 6px;
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ── 배포하기 ── */
+.chat-practice .deploy-panel {
+  display: grid;
+  gap: 10px;
+  margin: 0 18px 14px;
+  padding: 12px 14px 14px;
+  background: #fff9eb;
+  border: 1.5px solid var(--pt-paper-border);
+  border-left: 5px solid var(--pt-green);
+  border-radius: 8px;
+  box-shadow: 2px 3px 0 rgba(179, 161, 131, 0.22);
+}
+.chat-practice .deploy-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chat-practice .deploy-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--pt-ink); }
+.chat-practice .deploy-form { display: grid; gap: 6px; }
+.chat-practice .deploy-slug-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chat-practice .deploy-prefix {
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--pt-ink-soft);
+  overflow-wrap: anywhere;
+}
+.chat-practice .deploy-input { flex: 1 1 140px; min-width: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.chat-practice .deploy-status { margin: 0; min-height: 1.3em; font-size: 13px; color: var(--pt-ink-soft); }
+.chat-practice .deploy-status.is-ok { color: #1d6b4f; font-weight: 700; }
+.chat-practice .deploy-status.is-error { color: var(--pt-coral); font-weight: 700; }
+.chat-practice .deploy-form .btn-teal { justify-self: start; }
+.chat-practice .deploy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.chat-practice .deploy-item {
+  display: grid;
+  gap: 4px;
+  padding: 9px 10px;
+  background: var(--pt-sheet);
+  border: 1.5px solid var(--pt-paper-border);
+  border-radius: 7px;
+}
+.chat-practice .deploy-url {
+  font: 700 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--pt-green);
+  overflow-wrap: anywhere;
+}
+.chat-practice .deploy-meta { font-size: 12.5px; color: var(--pt-ink-soft); }
+.chat-practice .deploy-qr { justify-self: start; padding: 6px; background: #fff; border-radius: 6px; }
+.chat-practice .deploy-qr canvas { display: block; width: 168px; height: 168px; image-rendering: pixelated; }
+
+/* ── HTML 직접 고치기 ── */
+.chat-practice .run-editor-body { display: grid; gap: 9px; margin-top: 8px; }
+.chat-practice .run-pane textarea.code-editor {
+  width: 100%;
+  min-height: 260px;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  resize: vertical;
+}
+.chat-practice .run-editor-body .btn-teal { justify-self: start; }
+
+@media (max-width: 960px) {
+  .chat-practice .deploy-panel { margin: 0 10px 12px; }
+  .app-frame { height: min(70svh, 640px); }
+  .chat-practice .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .chat-practice .template-grid { grid-template-columns: 1fr; }
+}

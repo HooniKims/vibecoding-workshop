@@ -1,0 +1,162 @@
+/* The slide, caption and controls use the same coordinates as the school-agent deck. */
+.app-shell[data-view="slides"] .workspace {
+  max-width: none;
+  padding: 0;
+}
+.slides-layout {
+  --stage-width: min(100%, calc((100svh - 57px) / .655));
+  min-height: 100svh;
+  gap: 0;
+  justify-content: center;
+  background: #121b2c;
+}
+.deck-stage-frame, .slide-hud { width: var(--stage-width); }
+.deck-stage { border-radius: 0; box-shadow: none; }
+.vd-slide { background: #f7f1e5; }
+.vd-slide .vd-title { top: 12.5cqh; }
+.vd-slide .vd-caption {
+  position: absolute;
+  z-index: 3;
+  left: 5cqw;
+  bottom: 5.4cqh;
+  max-width: 89cqw;
+  width: max-content;
+  padding: 1.15cqh 1.45cqw;
+  border-inline-start: .38cqw solid #0e635a;
+  background: #fff9ed;
+  color: #233e37;
+  box-shadow: 0 .25cqh 0 #9f927142;
+  font-size: 1.65cqw;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.vd-outline {
+  position: relative;
+  inset: auto;
+  padding-inline: 4%;
+  margin: 0;
+  background: #efeadc;
+  box-shadow: none;
+  border-top: 0;
+}
+.vd-outline::before {
+  width: calc(92% / 3);
+  left: 4%;
+  top: 0;
+  height: 2px;
+}
+.vd-outline li { padding: .65cqw 1cqw .78cqw; border-color: #d5cdbb; }
+.vd-outline li[aria-current] { background: #f8f2e3; }
+.vd-outline-heading strong { font-size: clamp(14px, 1.32cqw, 22px); }
+.vd-outline li p { font-size: clamp(13px, 1.19cqw, 20px); margin-top: .22cqw; line-height: 1.45; }
+.vd-step-number { background: none; width: auto; height: auto; min-width: 1.5em; align-self: center; font-size: 1.04cqw; }
+.vd-outline li[aria-current] .vd-step-number { background: none; color: #0e635a; }
+.vd-now { font-size: max(10px, .92cqw); }
+.slide-hud {
+  min-height: 46px;
+  padding: 5px 9px;
+  gap: 4px;
+  justify-content: flex-start;
+  color: #e1e7f3;
+  background: #121b2c;
+  border: 0;
+  border-radius: 0;
+}
+.slide-hud .btn-hud, .presentation-options > summary, .slide-hud .host-select {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #e1e7f3;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.slide-hud .btn, .presentation-options > summary { padding: 6px 9px; min-height: 32px; }
+.slide-hud .btn-hud:hover, .presentation-options > summary:hover { background: #31415c; }
+.slide-hud .btn-hud-primary { background: #eef3ff; color: #142139; border: 0; }
+.slide-hud .hud-group { gap: 4px; }
+.slide-hud > .hud-group { margin-inline-start: auto; }
+.slide-hud .host-select { min-width: 0; max-width: 200px; width: auto; }
+.slide-hud .host-select option { background: #182337; }
+.slide-hud .step-pills { border: 0; background: transparent; }
+.slide-hud .step-pill { min-width: 32px; padding: 4px; font-size: 11px; }
+.slide-hud .step-pill.is-active { color: #f8da90; background: #263347; }
+.presentation-status { display: flex; align-items: center; gap: 4px; }
+.presentation-status:empty, .presentation-status .btn-ghost-dark { display: none; }
+.presentation-options { position: relative; }
+.presentation-options > summary { list-style: none; cursor: pointer; display: grid; place-items: center; white-space: nowrap; }
+.presentation-options > summary::-webkit-details-marker { display: none; }
+.presentation-options-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 12;
+  width: min(520px, 86vw);
+  padding: 14px;
+  border: 1px solid #40516b;
+  border-radius: 6px;
+  box-shadow: 0 6px 30px #121b2c35;
+  background: #182337;
+}
+.presentation-options-panel .topbar { position: static; padding: 0 0 8px; border: 0; background: transparent; }
+.presentation-options-panel .topbar-inner { justify-content: flex-start; }
+.presentation-options-panel .topbar-brand, .presentation-options-panel .topbar-tabs { display: none; }
+.slide-action-hint { flex: 1 1 160px; font-size: 12px; margin: 0 8px; }
+.app-shell[data-view="dashboard"] {
+  --accent-blue: #15584d; --accent-blue-soft: #e5ead9; --text-ink: #203732; --text-muted: #4b645e;
+  --border-light: #bdb9a5; --bg-card: #fffaf0;
+  color: #203732; background: #f7f1e5;
+}
+.app-shell[data-view="dashboard"] .workspace { width: min(100%, 1160px); padding: clamp(15px,3vw,44px) 5%; }
+.app-shell[data-view="dashboard"] .practice-col { gap: 22px; }
+.app-shell[data-view="dashboard"] :is(.card, .stat-card) {
+  color: #203732; background: #fff9ed; border: 1px solid #c3bea8;
+  border-radius: 3px; box-shadow: 3px 4px 0 #b3a18350;
+}
+.app-shell[data-view="dashboard"] .stat-card { border-top: 4px solid #246758; }
+.app-shell[data-view="dashboard"] .card-title { font-size: clamp(18px,2.4vw,32px); }
+.app-shell[data-view="dashboard"] .participant-item { background: #faf5e8; color: #203732; }
+.dashboard-review {
+  color: #203732; background: #fff9ed; border: 2px solid #38665b; border-radius: 5px;
+  padding: clamp(15px, 3vw, 36px); width: min(600px,92vw); max-height: 85svh;
+  box-shadow: 5px 6px 0 #183c3480;
+}
+.dashboard-review::backdrop { background: #102e2d80; }
+.dashboard-review .card-head { padding-bottom: 12px; border-bottom: 2px solid #cabc94; }
+.dashboard-review-preview { margin-top: 16px; }
+@container deck (max-width: 640px) {
+  .vd-slide .vd-title { top: 11cqh; }
+  .vd-slide .vd-caption { bottom: 4.3cqh; font-size: 2.25cqw; line-height: 1.32; max-width: 90cqw; }
+  .vd-outline { padding: 0; }
+  .vd-outline::before { left: 0; width: 3px; height: 33.333333%; }
+  .vd-outline li { padding: 8px 14px; }
+  .vd-outline-heading strong { font-size: 14px; }
+  .vd-outline li p { font-size: 13px; }
+  .vd-step-number { font-size: 12px; }
+}
+@media (max-width: 760px), (orientation: portrait) {
+  .slides-layout { justify-content: flex-start; --stage-width: 100%; }
+  .slide-hud { justify-content: center; padding-block: 8px; flex-wrap: wrap; }
+  .slide-hud > .hud-group { margin: 0; justify-content: center; flex-wrap: wrap; }
+  .slide-action-hint { flex-basis: 100%; text-align: center; order: 2; }
+  .presentation-options-panel { position: fixed; inset: auto 5vw 10px; width: 90vw; }
+  .presentation-options[open] { z-index: 20; }
+}
+@media print {
+  .slide-hud, .topbar { display: none; }
+  .deck-stage-frame { width: 100%; }
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  min-height: clamp(112px, 16vh, 180px);
+  padding-inline: clamp(6px, 2vw, 32px) 34%;
+  background: url("./art/workshop-plate-colleagues.webp") right center / auto 125% no-repeat;
+  border-bottom: 1px solid #c6c3ae;
+}
+.dashboard-heading h1 {
+  color: #194a41; margin: 0; font-size: clamp(26px,4vw,60px);
+  letter-spacing: -.065em; line-height: 1.12; word-break: keep-all;
+}
+.app-shell[data-view="dashboard"] .participant-item.is-help { border: 2px solid #ad7835; background: #fbefd3; }
+.app-shell[data-view="dashboard"] .topbar .badge-code { background: #24463f; color: #f6f0df; }
