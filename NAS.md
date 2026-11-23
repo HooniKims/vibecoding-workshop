@@ -6,7 +6,7 @@
 
 1. NAS에 연수 전용 프로젝트 폴더를 만듭니다. `Dockerfile`, `.dockerignore`, `compose.yaml`, `package.json`, `server.mjs`, `.env.example`, `server/`, `public/`를 복사합니다.
 2. NAS의 프로젝트 폴더에서 `.env.example`을 `.env`로 복사합니다. `HOST_PASSWORD`에 강사 비밀번호를, `UPSTAGE_API_KEY`에 API 키를 입력합니다. 실제 Solar Pro 4로 실습할 때는 `PRACTICE_MODE=0`으로 둡니다. 배포 앱 주소와 QR이 바깥 주소로 만들어지도록 `PUBLIC_URL=https://vibecoding.alluser.kr`을 넣습니다.
-3. 호스트 포트는 열지 않습니다. 연수 사이트 컨테이너(`vibecoding`)는 Nginx Proxy Manager(`npm-app`)와 같은 Docker 네트워크 `npm_default`에 붙습니다(`compose.yaml`). 로컬 `.env`에서 운영용 `.env`와 배포 묶음을 만들 때는 `_deploy/build.sh`를 실행하고, `_deploy/vibecoding.zip`을 NAS의 `/volume1/docker/vibecoding`에 풀어 둡니다.
+3. 호스트 포트는 열지 않습니다. 연수 사이트 컨테이너(`vibecoding`)는 Nginx Proxy Manager(`npm-app`)와 같은 Docker 네트워크 `npm_default`에 붙습니다(`compose.yaml`). 로컬 `.env`에서 운영용 `.env`와 배포 묶음을 만들 때는 `scripts/build-nas-bundle.sh`를 실행하고, `_deploy/vibecoding.zip`을 NAS의 `/volume1/docker/vibecoding`에 풀어 둡니다.
 4. Container Manager에서 이 폴더와 `compose.yaml`로 프로젝트를 만들고 빌드·시작합니다. SSH에서는 아래 명령을 사용합니다.
 
 ```sh
