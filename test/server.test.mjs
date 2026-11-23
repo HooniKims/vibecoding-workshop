@@ -367,7 +367,7 @@ describe('강의 서버 HTTP', () => {
     assert.equal(seen.json.room.slide, 15);
     assert.equal(seen.json.room.step, 2);
     assert.equal(seen.json.room.deadline, deadline);
-    for (const bad of [{ slide: 0 }, { slide: 22 }, { slide: 1.5 }, { step: 3 }, { step: -1 }, { deadline: 'soon' }, { open: 'yes' }, { showcaseId: 'abc' }]) {
+    for (const bad of [{ slide: 0 }, { slide: 23 }, { slide: 1.5 }, { step: 3 }, { step: -1 }, { deadline: 'soon' }, { open: 'yes' }, { showcaseId: 'abc' }]) {
       assert.equal((await host.post('/api/control', bad)).status, 400, JSON.stringify(bad));
     }
     assert.equal((await host.post('/api/control', { slide: 21 })).status, 200);

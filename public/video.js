@@ -1,5 +1,5 @@
-// 1부 개념편 영상 모드: 1–9장을 내레이션 길이에 맞춰 자동으로 넘긴다.
-// 주소 예: /video.html?from=1&to=9   녹화용: /video.html?record=1 (조작 막대 숨김, window.__video로 제어)
+// 1부 개념편 영상 모드: 1–10장을 내레이션 길이에 맞춰 자동으로 넘긴다.
+// 주소 예: /video.html?from=1&to=10   녹화용: /video.html?record=1 (조작 막대 숨김, window.__video로 제어)
 // 단계 길이 = 내레이션 글자 수 ÷ 초당 글자 수(rate, 기본 6.2) + 쉼(pause, 기본 1.4초), 최소 5초.
 import { slides, renderDeck } from './deck.js';
 import { NARRATION, CHAPTERS } from './video-script.js';
@@ -10,7 +10,7 @@ const num = (key, fallback) => {
   return Number.isFinite(value) && value > 0 ? value : fallback;
 };
 const from = Math.max(1, Math.floor(num('from', 1)));
-const to = Math.min(slides.length, Math.floor(num('to', 9)));
+const to = Math.min(slides.length, Math.floor(num('to', 10)));
 const rate = num('rate', 6.2);
 const pause = num('pause', 1.4);
 const record = params.has('record');

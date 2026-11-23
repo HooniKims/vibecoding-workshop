@@ -288,16 +288,16 @@ const scenes = {
         <span class="sa-bub sa-bub--me" ${M}>${lines(2)}</span>
         <div class="sa-composer"><span>${lines(1)}</span><b class="sa-send" ${M}>보내기</b></div></div>
       <div class="sa-mon-face sa-mon-face--app" data-only="2">
-        ${drawButton()}
-        ${orderList()}</div>
+        <b class="sa1-clock sa6-clock" ${M}>04:59</b>
+        ${drawButton('시작')}</div>
       <i class="sa-mon-neck"></i><i class="sa-mon-foot"></i>`, `${at(4, 0, 64)} ${M}`)}
     ${div('sa-keycap', icon.key, `${at(78, 52, 16)} ${M} data-only="0"`)}
     ${tap(60, 56, 'data-only="1"')}
     ${tap(10, 6, 'data-only="2"')}
     ${chip('방향키 → 이동', 'sa-chip--dark', `${at(70, 84, 30)} data-only="0"`)}
     ${chip('보내기 → 말풍선', 'sa-chip--dark', `${at(70, 84, 30)} data-only="1"`)}
-    ${chip('뽑기 → 발표 순서', 'sa-chip--gold', `${at(70, 6, 30)} data-only="2"`)}
-    ${chip('브라우저에서 섞기', 'sa-chip--line', `${at(70, 84, 30)} data-only="2"`)}`,
+    ${chip('시작 → 1초씩', 'sa-chip--gold', `${at(70, 6, 30)} data-only="2"`)}
+    ${chip('브라우저가 계산', 'sa-chip--line', `${at(70, 84, 30)} data-only="2"`)}`,
 
   // 7장 · 백엔드: 요청 → 규칙 → 처리 / 코인 +1 / AI에 전하기
   7: () => `

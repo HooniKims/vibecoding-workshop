@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>강의 무대 모형 미리보기</title>
+  <link rel="stylesheet" href="./stage-kit.css">
+  <style>
+    @font-face { font-family: Paper; src: url("./art/Paperlogy-5Medium.woff2"); font-weight: 400 600; font-display: swap; }
+    @font-face { font-family: Paper; src: url("./art/Paperlogy-8ExtraBold.woff2"); font-weight: 700 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #172f2e; background: #eae3d5; font-family: Paper, "Apple SD Gothic Neo", sans-serif; }
+    .demo { display: grid; justify-items: center; gap: 12px; padding: 12px; }
+    .demo-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; width: min(100%, 1920px); }
+    .demo-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .demo-controls button, .demo-controls select {
+      padding: 7px 11px; border: 1px solid #476c60; border-radius: 6px;
+      background: #fffaf0; color: #172f2e; font: inherit;
+    }
+    .demo-controls button:not(:disabled) { cursor: pointer; }
+    .demo-controls button[aria-pressed="true"] { color: #fffaf0; background: #15584d; }
+    .demo-controls button:disabled { opacity: .5; }
+    .demo-controls :focus-visible { outline: 3px solid #b97816; outline-offset: 2px; }
+    .demo-viewport { width: min(100%, 1920px, calc((100svh - 78px) * 16 / 9)); background: #f7f1e5; border: 1px solid #bbae95; }
+    .sk-stage {
+      position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 9;
+      overflow: hidden; container-type: size; background: #f7f1e5;
+    }
+    .vd-head { position: absolute; z-index: 3; inset: 4% 5% auto; color: #3d5a50; font-size: 1.2cqw; }
+    .demo-copy {
+      position: absolute; z-index: 1; left: 5%; top: 20%; width: 29%;
+      margin: 0; color: #15584d; font-size: 5.05cqw; font-weight: 800; line-height: 1.07;
+      letter-spacing: -.061em; word-break: keep-all; text-wrap: balance;
+    }
+    .demo-stage-content {
+      position: absolute; z-index: 1; left: 37%; right: 5%; top: 12%; bottom: 20%;
+      display: grid; align-content: center; min-width: 0;
+    }
+    .vd-caption { position: absolute; left: 5%; right: 5%; bottom: 5%; z-index: 3; margin: 0; font-size: 1.86cqw; }
+    .vd-track { position: absolute; inset: auto 0 0; height: .6cqh; background: #e5dbc5; }
+    .vd-track span { display: block; height: 100%; background: #15584d; }
+    .demo-stage-content .sk-chat { --sk-chat-font: 2.45cqw; }
+    @media (max-width: 650px) {
+      .demo { padding: 6px; }
+      .demo-stage-content { left: 33%; right: 3%; }
+      .demo-stage-content .sk-mock { zoom: .74; }
+    }
+    @media print { body { background: #fff; } .demo-controls { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <nav class="demo-controls" aria-label="미리보기 제어">
+      <label>장면
+        <select id="scene">
+          <option value="chat">페더 배경과 채팅</option>
+          <option value="practice">내 실습</option>
+          <option value="deploy">배포하기</option>
+          <option value="lecture">강의 주소</option>
+        </select>
+      </label>
+      <div class="demo-buttons">
+        <button id="previous" type="button">이전</button>
+        <output id="position" aria-live="polite"></output>
+        <button id="next" type="button">다음</button>
+        <button id="replay" type="button">다시 보기</button>
+        <button id="video-mode" type="button" aria-pressed="false">영상 모드</button>
+      </div>
+    </nav>
+    <div class="demo-viewport">
+      <article class="sk-stage" aria-label="16:9 미리보기 무대">
+        <header class="vd-head">내 수업에 필요한 작은 도구 만들기</header>
+        <div id="art"></div>
+        <h1 class="demo-copy" id="title"></h1>
+        <div class="demo-stage-content" id="drawing"></div>
+        <p class="vd-caption" id="caption"></p>
+        <div class="vd-track" aria-hidden="true"><span id="progress"></span></div>
+      </article>
+    </div>
+  </main>
+  <script type="module">
+    import {
+      plate, character, playCharacters, finishCharacters, typeChat,
+      practiceMock, deployMock, lectureMock
+    } from './stage-kit.js';
+
+    const get = id => document.getElementById(id);
+    const art = get('art');
+    const drawing = get('drawing');
+    const scene = get('scene');
+    const previous = get('previous');
+    const next = get('next');
+    const video = get('video-mode');
+    const apps = [
+      { title: '우리 반 발표 순서', nickname: '마루', slug: 'order' },
+      { title: '활동 타이머', nickname: '아라', slug: 'timer' },
+      { title: '단어 퀴즈', nickname: '하늘', slug: 'word-quiz' }
+    ];
+    const messages = [
+      { role: 'teacher', text: '지금 발표할 모둠과 다음 모둠을 크게 보여 줘.' },
+      { role: 'assistant', text: '지금과 다음 차례를 나란히 보이는 v2를 만들었어요.' }
+    ];
+    const groups = {
+      chat: [
+        ['같은 대화에서 부탁합니다', '화면을 써 본 뒤 바꿀 점을 한 가지 골라 말합니다.']
+      ],
+      practice: [
+        ['템플릿 고르기', '순서·뽑기에서 ‘우리 반 발표 순서’를 고릅니다.'],
+        ['프롬프트 읽기', '입력창에 펼쳐진 부탁을 읽고 명단과 버튼 이름을 확인합니다.'],
+        ['AI에게 보내기', '‘보내기’를 누르면 AI가 첫 버전의 코드를 씁니다.'],
+        ['실행과 코드', '‘실행 화면’에서 눌러 보고 ‘코드 보기’에서 HTML·CSS·JS를 엽니다.']
+      ],
+      deploy: [
+        ['앱 주소 정하기', '강의 주소 뒤에 붙일 앱 주소를 입력합니다.'],
+        ['주소 확인', '이 강의에서 사용할 수 있는 주소인지 확인합니다.'],
+        ['주소와 QR', '‘배포하기’를 누르면 앱 주소와 QR이 생깁니다.'],
+        ['같은 주소, 새 버전', 'v2를 같은 주소에 다시 배포합니다.']
+      ],
+      lecture: [
+        ['우리 강의의 앱 모음', '배포한 도구가 강의 주소에 모입니다.'],
+        ['함께 누르는 수업 도구', '카드에서 선생님 이름과 앱 주소를 확인합니다.'],
+        ['수업 도구가 모였습니다', '카드를 열어 다른 선생님이 만든 도구를 써 봅니다.']
+      ]
+    };
+    const sequence = Object.entries(groups).flatMap(([group, steps]) =>
+      steps.map(([title, caption], index) => ({ group, index, title, caption })));
+    let current = 0;
+    let chat;
+
+    function paint() {
+      finishCharacters(art);
+      chat?.finish();
+      chat = undefined;
+      const { group, index, title, caption } = sequence[current];
+      scene.value = group;
+      get('position').textContent = (index + 1) + ' / ' + groups[group].length;
+      get('title').textContent = title;
+      get('caption').textContent = caption;
+      get('progress').style.width = (100 * (current + 1) / sequence.length) + '%';
+      previous.disabled = !current;
+      next.disabled = current === sequence.length - 1;
+      art.replaceChildren(plate(group === 'lecture' ? 'stage' : 'classroom', { size: 58, ink: .83 }));
+      if (group === 'chat') {
+        art.append(character('plan', {
+          temporary: true, start: 350, duration: 1500, at: { x: 19, y: 69, width: 22 }
+        }));
+        playCharacters(art);
+        chat = typeChat(drawing, messages);
+        return;
+      }
+      drawing.classList.remove('sk-chat');
+      const mock = group === 'practice' ? practiceMock({ step: index })
+        : group === 'deploy' ? deployMock({ step: index })
+        : lectureMock(apps, { visible: index + 1, focusSlug: index === 2 ? apps[0].slug : undefined });
+      drawing.replaceChildren(mock);
+    }
+
+    previous.addEventListener('click', () => { current -= 1; paint(); });
+    next.addEventListener('click', () => {
+      if (chat?.finish()) {
+        finishCharacters(art);
+        return;
+      }
+      current += 1;
+      paint();
+    });
+    get('replay').addEventListener('click', paint);
+    scene.addEventListener('change', () => {
+      current = sequence.findIndex(item => item.group === scene.value);
+      paint();
+    });
+    video.addEventListener('click', () => {
+      const on = document.documentElement.dataset.video !== '1';
+      document.documentElement.dataset.video = on ? '1' : '0';
+      video.setAttribute('aria-pressed', String(on));
+    });
+    paint();
+  </script>
+</body>
+</html>

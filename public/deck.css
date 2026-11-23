@@ -524,3 +524,15 @@
 
 /* 13장 1단계: AI 답장이 아직 오지 않은 말풍선은 2단계부터 보인다. */
 .vd-revision[data-demo-step="0"] .vd-revision-message--solar { visibility: hidden; }
+
+/* ── 장면 조립(scenes.js) 무대: 배경판·장면 그림·캐릭터를 한 층에 ── */
+.vd-stage-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.vd-stage-art > .vd-cast { position: absolute; inset: 0; z-index: 3; }
+.vd-stage-art > .sa { z-index: 2; }
+/* 1장: 배경판에 책상과 노트북이 있으므로 장면 그림의 책상·노트북은 감춘다. */
+.vd-slide[data-stage="concept-intro"] :is(.sa1-desk, .sa1-laptop) { display: none; }
+/* 개념편 장면은 그림이 커진 만큼 큰 글자를 왼쪽 40% 안에 둔다. */
+.vd-slide.vd-concept .vd-drawing { right: 56cqw; }
+.vd-slide.vd-concept .vd-cover-type strong { font-size: 4.6cqw; }
+/* 개념편: 큰 글자는 제목 바로 아래, 그 아래는 캐릭터 자리 */
+.vd-slide.vd-concept .vd-drawing { top: 26cqh; height: 20cqh; align-items: start; }
