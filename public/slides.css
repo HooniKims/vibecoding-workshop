@@ -1,0 +1,36 @@
+/* 슬라이드 전체 보기. 1920×1080 무대를 창에 맞춰 줄이고, 아래에 이동 막대를 둔다. */
+html, body { margin: 0; height: 100%; background: #121b2c; overflow: hidden; }
+.sl-viewport { position: fixed; inset: 0 0 56px; overflow: hidden; }
+html.has-notes .sl-viewport { inset: 0 0 200px; }
+.sl-stage { width: 1920px; height: 1080px; flex: none; position: absolute; left: 50%; top: 50%; transform-origin: center; transform: translate(-50%, -50%) scale(var(--fit, 1)); background: #f7f1e5; overflow: hidden; }
+.sl-stage :is(.vd-outline, .vd-dock) { display: none !important; }
+.sl-bar {
+  position: fixed; inset: auto 0 0; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  background: #0c1422; color: #e9eef8; font: 15px/1 Paper, "Apple SD Gothic Neo", sans-serif;
+}
+.sl-bar :is(button, select, .sl-link) {
+  min-height: 38px; padding: 0 14px; border: 1px solid #3a4a66; border-radius: 6px;
+  background: #1a2740; color: inherit; font: inherit; cursor: pointer; white-space: nowrap;
+}
+.sl-bar select { max-width: 340px; }
+.sl-link { display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box; }
+.sl-bar button[aria-pressed="true"] { background: #ffe95c; color: #1a3300; border-color: #ffe95c; }
+.sl-bar :is(button, select):focus-visible { outline: 2px solid #ffe95c; outline-offset: 2px; }
+.sl-pos { min-width: 90px; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+.sl-gap { flex: 1; }
+.sl-notes {
+  position: fixed; inset: auto 0 56px; height: 144px; box-sizing: border-box; padding: 16px 24px; overflow: auto;
+  background: #fcfaf5; color: #1a3300; border-top: 3px solid #ffe95c;
+  font: 18px/1.6 Paper, "Apple SD Gothic Neo", sans-serif; word-break: keep-all;
+}
+.sl-notes[hidden] { display: none; }
+.sl-notes-head { margin: 0 0 6px; font-weight: 700; font-size: 15px; }
+.sl-notes-text { margin: 0; }
+@media (max-width: 720px) {
+  .sl-bar { gap: 6px; padding: 0 8px; font-size: 13px; }
+  .sl-bar select { flex: 1; min-width: 0; max-width: none; }
+  .sl-gap { display: none; }
+  .sl-bar :is(button, select) { padding: 0 10px; }
+  .sl-pos { min-width: 0; }
+  .sl-bar :is([data-act="full"], .sl-link) { display: none; }
+}

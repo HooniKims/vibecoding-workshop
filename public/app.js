@@ -559,7 +559,7 @@ function buildEntryShell(mode) {
 
   const caption = el('p', 'entry-caption',
     mode === 'host'
-      ? '3장을 열면 입장 QR과 수업 코드가 나옵니다. 참가자 선생님은 그 코드로 들어옵니다.'
+      ? '11장을 열면 입장 QR과 수업 코드가 나옵니다. 참가자 선생님은 그 코드로 들어옵니다.'
       : '수업에서 쓸 도구를 AI에 말로 부탁하고, 직접 써 보며 고칩니다.');
   main.appendChild(caption);
 

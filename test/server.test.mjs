@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { APP_CSP, createApp, reservedSlugs } from '../server/app.mjs';
 import { loadConfig, normalizeBaseUrl, normalizePublicUrl } from '../server/config.mjs';
@@ -221,6 +222,11 @@ describe('설정과 검사 함수', () => {
     } finally {
       rmSync(fx.dir, { recursive: true, force: true });
     }
+  });
+
+  test('슬라이드 전체 보기와 영상 모드 주소는 강의 주소로 쓸 수 없다', () => {
+    const names = reservedSlugs(fileURLToPath(new URL('../public', import.meta.url)));
+    for (const n of ['slides', 'video']) assert.ok(names.has(n), n);
   });
 
   test('예전 DB(JSON 앱 정의)를 HTML 버전으로 옮긴다', () => {

@@ -564,3 +564,20 @@
 .vd-slide[data-stage="live-break"] .vd-stage-art > .vd-scene-loop { width: 40cqw; bottom: 4cqh; }
 /* 22장: 여섯 단계 도식은 왼쪽 2/3, 오른쪽 아래는 오솔길 장면(10장과 같은 배치) */
 .vd-slide[data-stage="live-loop"] .live-loop > .sa { --l: 0%; --t: 2%; --w: 70%; --h: 100%; }
+/* 22장 3단계: 1부 복습 영상 주소와 QR. 길 그림 오른쪽 위 빈자리에 둔다. */
+.vd-slide[data-stage="live-loop"] .live-loop { position: relative; height: 100%; }
+.live-review {
+  position: absolute; right: -11cqw; top: -9cqh; width: 27cqw; box-sizing: border-box;
+  display: grid; grid-template-columns: 9cqw 1fr; gap: 1.4cqw; align-items: center;
+  padding: 1.2cqw; border: .18cqw solid #1a3300; border-radius: 1cqw; background: #fcfaf5;
+  box-shadow: .35cqw .35cqw 0 rgba(26, 51, 0, .18); color: #1a3300; text-decoration: none;
+  animation: live-review-in .5s ease-out both .2s;
+}
+.live-review-qr { background: #fff; border-radius: .4cqw; }
+.live-review-qr canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.live-review-text { display: grid; gap: .5cqh; min-width: 0; word-break: keep-all; }
+.live-review-text small { font-size: 1.15cqw; font-weight: 600; color: #6b5a2a; }
+.live-review-text strong { font-size: 1.75cqw; font-weight: 800; line-height: 1.2; }
+.live-review-text code { font: 600 1.15cqw/1.2 ui-monospace, Menlo, monospace; background: #ffe95c; padding: .25cqh .4cqw; border-radius: .3cqw; justify-self: start; }
+@keyframes live-review-in { from { opacity: 0; translate: 0 1.2cqh; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .live-review { animation: none; } }

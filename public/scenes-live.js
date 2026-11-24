@@ -5,11 +5,14 @@ import {
 import { PRACTICE_TEMPLATES, ROULETTE_EXAMPLE, ROULETTE_REQUEST } from './practice-templates.js';
 import { mountRoulette } from './roulette.js';
 import { stageIllustration } from './stage-illustrations.js';
+import { renderUrlQr } from './join-qr.js';
 
 const lesson = 'hallym-1127';
 const appSlug = 'order';
 const demoUrl = 'https://vibecoding.alluser.kr/' + lesson + '/' + appSlug + '/';
 const order = ['3모둠', '1모둠', '4모둠', '2모둠'];
+// 1부 개념편 복습 영상(유튜브, 2026-11-24 공개). 22장 마지막 단계에서 QR과 함께 보여 준다.
+const reviewVideo = 'https://youtu.be/pbzI6at4LwI';
 const feedback = '맨 뒷자리에서는 다음 모둠이 잘 안 보여요.';
 const originalPrompt = PRACTICE_TEMPLATES.find(({ id }) => id === 'presentation-order').prompt;
 const editedPrompt = '‘우리 반 발표 순서’ 앱을 만들어 줘. 바다, 하늘, 나무, 햇살 모둠을 넣어 줘. ‘발표 순서 뽑기’를 누르면 네 모둠을 한 번씩 섞어서, 전체 순서를 한눈에 보여 줘.';
@@ -212,9 +215,22 @@ function phone(after) {
   return shell;
 }
 
-function loop() {
+function loop(withReview) {
   const graph = el('div', 'live-loop');
   graph.innerHTML = stageIllustration(9);
+  if (withReview) {
+    const card = el('a', 'live-review');
+    card.href = reviewVideo;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.setAttribute('data-deck-control', '');
+    const qr = el('div', 'live-review-qr');
+    renderUrlQr(qr, reviewVideo, '1부 복습 영상 QR 코드');
+    const text = el('div', 'live-review-text');
+    text.append(el('small', '', '1부 복습 영상 · 7분'), el('strong', '', '바이브코딩이 뭐예요?'), el('code', '', reviewVideo.replace('https://', '')));
+    card.append(qr, text);
+    graph.append(card);
+  }
   return graph;
 }
 
@@ -347,6 +363,6 @@ export const live = {
       actor(['koko-listen', 'koko-inspect', 'koko-carry'][index], 12 + 28 * index, 77, 11),
       actor(['teacher-talk', 'teacher-point', 'teacher-clap'][index], 22 + 28 * index, 77, 12, 480)
     );
-    show(loop());
+    show(loop(index === 2));
   })
 };
