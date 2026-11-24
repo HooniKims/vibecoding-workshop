@@ -429,6 +429,18 @@ export function createApp({ config, fetchImpl = globalThis.fetch }) {
       return stateOf({ role: 'host', room, me: null }, req);
     },
 
+    // 연습·점검용으로 만든 수업을 지운다. 공개된 앱이 사라지지 않도록 배포가 남은 수업은 지우지 않는다.
+    'POST /api/rooms/delete': async (req, res, body) => {
+      const s = requireSession(req, 'host');
+      if (typeof body.room !== 'string' || !body.room) throw new HttpError(400, '지울 수업 코드를 적어 주세요.');
+      const room = hostRoomOf(s, body.room);
+      if (store.countDeploymentsInRoom(room.code) > 0) {
+        throw new HttpError(409, '배포된 앱이 있는 수업은 지울 수 없어요. 배포 목록을 먼저 정리해 주세요.');
+      }
+      store.deleteRoom(room.code);
+      return { deleted: room.code };
+    },
+
     'POST /api/room': async (req, res, body) => {
       const s = requireSession(req, 'host');
       const room = hostRoomOf(s, body.room);

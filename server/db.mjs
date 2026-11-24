@@ -157,6 +157,7 @@ export function openStore(dataDir, { now = Date.now } = {}) {
       FROM rooms r ORDER BY r.created_at DESC, r.rowid DESC LIMIT 100`),
     insertRoom: db.prepare('INSERT INTO rooms (code, slug, created_at, updated_at) VALUES (?, ?, ?, ?)'),
     setRoomSlug: db.prepare('UPDATE rooms SET slug = ?, updated_at = ? WHERE code = ?'),
+    deleteRoom: db.prepare('DELETE FROM rooms WHERE code = ?'),
     insertParticipant: db.prepare(
       'INSERT INTO participants (id, room_code, nickname, created_at) VALUES (?, ?, ?, ?)'),
     participant: db.prepare('SELECT * FROM participants WHERE id = ?'),
@@ -223,6 +224,8 @@ export function openStore(dataDir, { now = Date.now } = {}) {
     room: (code) => roomRow(q.room.get(code)),
     roomBySlug: (slug) => roomRow(q.roomBySlug.get(slug)),
     rooms: () => q.rooms.all().map((r) => ({ ...roomRow(r), participants: r.participants, deployments: r.deployments })),
+    /** 수업 하나를 지운다. 참가자·세션·버전·배포는 외래 키 CASCADE로 함께 지워진다. */
+    deleteRoom: (code) => q.deleteRoom.run(code).changes > 0,
     setRoomSlug(code, slug) {
       q.setRoomSlug.run(slug, now(), code);
       return roomRow(q.room.get(code));

@@ -648,6 +648,36 @@ describe('오래 걸리는 생성은 202로 알리고 다시 묻는다', () => {
   });
 });
 
+describe('수업 지우기', () => {
+  let ctx;
+  before(async () => { ctx = await start({ env: { PRACTICE_MODE: '1' } }); });
+  after(() => stop(ctx));
+
+  test('배포가 없는 수업만 지우고, 참가자·버전도 함께 지운다', async () => {
+    const { host, p, code } = await hostAndParticipant(ctx.base, '점검');
+    const v = await p.post('/api/generate', { prompt: PRACTICE_TEMPLATES[0].prompt, requestId: rid(90) });
+    assert.equal(v.status, 200, v.text);
+    assert.equal((await p.post('/api/rooms/delete', { room: code })).status, 403);
+    assert.equal((await host.post('/api/room', { slug: 'zz-check' })).status, 200);
+    assert.equal((await p.post('/api/deploy', { slug: 'check', versionId: v.json.version.id })).status, 200);
+    const blocked = await host.post('/api/rooms/delete', { room: code });
+    assert.equal(blocked.status, 409);
+    assert.equal((await host.post('/api/dashboard/deployments/delete', { room: code, slug: 'check' })).status, 200);
+    const ok = await host.post('/api/rooms/delete', { room: code });
+    assert.equal(ok.status, 200, ok.text);
+    const db = ctx.app.store.db;
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rooms WHERE code = ?').get(code).n, 0);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM participants WHERE room_code = ?').get(code).n, 0);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM versions WHERE id = ?').get(v.json.version.id).n, 0);
+    assert.equal((await client(ctx.base).get('/zz-check/')).status, 404);
+    // 강사가 들어가 있던 수업이라 강사 세션도 함께 지워진다. 다시 로그인하면 남은 가장 최근 수업이 열린다.
+    assert.equal((await host.post('/api/rooms/delete', { room: code })).status, 401);
+    const again = await host.post('/api/host', { password: PASSWORD });
+    assert.equal(again.status, 200);
+    assert.notEqual(again.json.room.code, code);
+  });
+});
+
 describe('강의 주소와 배포', () => {
   let ctx;
   before(async () => { ctx = await start({ env: { PRACTICE_MODE: '1' } }); });

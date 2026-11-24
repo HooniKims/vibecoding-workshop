@@ -21,6 +21,10 @@ for line in open('.env'):
     line = line.rstrip('\n')
     if not line or line.lstrip().startswith('#') or '=' not in line: continue
     k, v = line.split('=', 1); keep[k.strip()] = v
+# 서버가 읽는 설정만 넣는다(영상 제작용 ELEVENLABS_* 같은 다른 키는 운영 서버에 두지 않는다).
+SERVER_KEYS = {'HOST_PASSWORD', 'UPSTAGE_API_KEY', 'UPSTAGE_BASE_URL', 'UPSTAGE_MODEL', 'UPSTAGE_SOLAR_MODEL',
+               'UPSTAGE_MAX_TOKENS', 'UPSTAGE_TIMEOUT_MS', 'UPSTAGE_RETRY_BASE_MS', 'UPSTAGE_QUEUE_LIMIT', 'GENERATE_WAIT_MS'}
+keep = {k: v for k, v in keep.items() if k in SERVER_KEYS}
 keep.update({
   'PRACTICE_MODE': '0',
   'PUBLIC_URL': 'https://vibecoding.alluser.kr',
