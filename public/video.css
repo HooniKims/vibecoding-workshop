@@ -13,3 +13,6 @@ html, body { margin: 0; height: 100%; background: #121b2c; overflow: hidden; }
 html.is-record .video-hud { display: none; }
 html.is-record .video-viewport { inset: 0; place-items: start; }
 html.is-record .video-stage { transform: none; }
+/* 유튜브 녹화용(?clean=1): 발표용 자막·단계 안내·진행선·실습 도크를 숨긴다. 구운 자막이 아래 18%에 들어간다. */
+html.is-clean .video-stage :is(.vd-caption, .vd-track, .vd-dock, .vd-step-announcement, .vd-position) { display: none !important; }
+html.is-clean .video-stage :is(.vd-race-toggle, .vd-race-error) { display: none !important; }

@@ -9,3 +9,7 @@ _backup_before_90min/
 _qa/
 _tasks/
 public/art/_temp/
+video/audio/
+video/out/
+video/rec/
+video/sample/

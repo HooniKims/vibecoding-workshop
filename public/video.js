@@ -15,6 +15,8 @@ const rate = num('rate', 6.2);
 const pause = num('pause', 1.4);
 const record = params.has('record');
 if (record) document.documentElement.classList.add('is-record');
+// clean=1: 유튜브 녹화용. 발표용 자막·진행선·도크를 숨기고 아래 18%를 비운다(자막은 합성 때 굽는다).
+if (params.has('clean')) document.documentElement.classList.add('is-clean');
 
 const stage = document.getElementById('video-stage');
 const hudTime = document.getElementById('video-time');
